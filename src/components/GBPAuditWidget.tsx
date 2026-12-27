@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Message, Shield, Star } from "./icons";
+import { ArrowRight, Check, MaterialIcon, Message, Shield, Star } from "./icons";
 import {
   SCORE_BAND_THRESHOLDS,
   scorePlaceSignals,
@@ -32,6 +32,8 @@ type CategoryDefinition = {
   key: PlaceScoreRowKey;
   label: string;
   icon: typeof Shield;
+  /** Name desselben Icons in der Icon-Schrift, für das Bild zum Herunterladen. */
+  glyph: string;
   hints: Record<SignalLevel, string>;
 };
 type ScoredCategory = CategoryDefinition & {
@@ -62,6 +64,7 @@ const categories: CategoryDefinition[] = [
     key: "kontakt",
     label: "Kontakt & Erreichbarkeit",
     icon: Shield,
+    glyph: "verified_user",
     hints: {
       3: "Telefon, Website und Öffnungszeiten sind hinterlegt. Interessenten können ohne Umweg anrufen, buchen oder vorbeikommen.",
       2: "Eine der drei Grundangaben fehlt: Telefon, Website oder Öffnungszeiten. Diese Lücke kann Suchende abschrecken.",
@@ -73,6 +76,7 @@ const categories: CategoryDefinition[] = [
     key: "bewertungen_menge",
     label: "Bewertungen: Menge",
     icon: Star,
+    glyph: "star",
     hints: {
       3: "Sie haben schon eine gute Anzahl an Bewertungen. Wichtig ist jetzt, dass regelmäßig neue dazukommen.",
       2: "Eine solide Basis. Ab etwa 40 Bewertungen wirkt das Profil deutlich belastbarer.",
@@ -84,6 +88,7 @@ const categories: CategoryDefinition[] = [
     key: "bewertungen_qualitaet",
     label: "Bewertungen: Qualität",
     icon: Message,
+    glyph: "forum",
     hints: {
       3: "Ein sehr guter Schnitt. Antworten auf Bewertungen halten dieses Niveau und zeigen, dass jemand zuhört.",
       2: "Ein ordentlicher Schnitt mit Luft nach oben. Gezielt zufriedene Kunden um eine Bewertung zu bitten kann ihn heben.",
@@ -95,6 +100,7 @@ const categories: CategoryDefinition[] = [
     key: "fotos",
     label: "Fotos",
     icon: Check,
+    glyph: "check_circle",
     hints: {
       3: "Die Galerie ist gut gefüllt. Aktuelle, echte Bilder geben Suchenden einen guten ersten Eindruck.",
       2: "Ein paar Bilder sind da. Mehr Aufnahmen von Räumen, Team und Arbeit machen den Unterschied zwischen anschauen und anrufen.",
@@ -104,6 +110,11 @@ const categories: CategoryDefinition[] = [
   },
 ];
 
+const RESULT_INTRO = "In 30 Minuten zeige ich Ihnen, welche Maßnahmen Ihr Profil am schnellsten voranbringen.";
+const RESULT_NOTE_TITLE = "Was dieser Check nicht sieht";
+const RESULT_NOTE_TEXT =
+  "Bewertet wird ausschließlich, was Google öffentlich über Ihr Profil hergibt. Google Beiträge, Ihre Website, Ihre Position gegenüber Mitbewerbern und Ihr Umgang mit Bewertungen lassen sich hier nicht automatisch prüfen, sind aber oft die größten Hebel. Genau das sehen wir uns im Gespräch gemeinsam an.";
+const IMAGE_ERROR_MESSAGE = "Das Bild konnte nicht erstellt werden. Bitte versuchen Sie es noch einmal.";
 const EMPTY_LINK_MESSAGE = "Bitte fügen Sie zuerst den Link zu Ihrem Google-Eintrag ein.";
 const CONSENT_MESSAGE = "Bitte bestätigen Sie zuerst die Einwilligung oben.";
 
@@ -169,7 +180,7 @@ function evaluate(details: Details): { score: number; rows: ScoredCategory[] } {
   };
 }
 
-function zone(score: number) {
+function zone(score: number): { label: string; tone: StatusTone; headline: (name: string) => string } {
   if (score <= SCORE_BAND_THRESHOLDS.kritisch) return { label: "Kritischer Handlungsbedarf", tone: "bad", headline: (name: string) => `${name}: Hier fehlen wichtige Angaben.` };
   if (score <= SCORE_BAND_THRESHOLDS.solide) return { label: "Ausbaufähig", tone: "warn", headline: (name: string) => `${name} hat noch sichtbare Lücken.` };
   return { label: "Gut aufgestellt", tone: "good", headline: (name: string) => `${name} ist gut aufgestellt. Jetzt geht es ums Dranbleiben.` };
@@ -185,6 +196,8 @@ export default function GBPAuditWidget() {
   const [scanMessageIndex, setScanMessageIndex] = useState(0);
   // undefined heißt "noch nicht angetippt" und öffnet die schwächste Zeile.
   const [openCategory, setOpenCategory] = useState<string | null | undefined>(undefined);
+
+  const [imageState, setImageState] = useState<"idle" | "busy" | "error">("idle");
 
   const evaluation = useMemo(() => (details ? evaluate(details) : { score: 0, rows: [] }), [details]);
   const scoredCategories = evaluation.rows;
@@ -304,6 +317,46 @@ export default function GBPAuditWidget() {
     setDetails(null);
     setMessage("");
     setOpenCategory(undefined);
+    setImageState("idle");
+  }
+
+  async function downloadImage() {
+    if (imageState === "busy") return;
+    setImageState("busy");
+    const name = found?.name || "";
+
+    try {
+      const { auditImageFileName, renderAuditImage } = await import("../lib/audit-image");
+      const blob = await renderAuditImage({
+        score,
+        tone: currentZone.tone,
+        label: currentZone.label,
+        headline: currentZone.headline(name || "Ihr Google-Eintrag"),
+        intro: RESULT_INTRO,
+        rows: scoredCategories.map((category) => ({
+          glyph: category.glyph,
+          label: category.label,
+          status: category.statusLabel,
+          tone: category.status,
+          hint: category.hintText,
+        })),
+        noteTitle: RESULT_NOTE_TITLE,
+        noteText: RESULT_NOTE_TEXT,
+        date: new Date(),
+      });
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = auditImageFileName(name);
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      // Verzögert freigeben: Safari liest die Datei erst nach dem Klick.
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
+      setImageState("idle");
+    } catch {
+      setImageState("error");
+    }
   }
 
   return (
@@ -435,9 +488,7 @@ export default function GBPAuditWidget() {
             <div>
               <p className="result-label">{currentZone.label}</p>
               <h3>{currentZone.headline(found?.name || "Ihr Google-Eintrag")}</h3>
-              <p>
-                In 30 Minuten zeige ich Ihnen, welche Maßnahmen Ihr Profil am schnellsten voranbringen.
-              </p>
+              <p>{RESULT_INTRO}</p>
             </div>
           </div>
 
@@ -470,11 +521,8 @@ export default function GBPAuditWidget() {
           </div>
 
           <p className="result-note">
-            <strong>Was dieser Check nicht sieht</strong>
-            Bewertet wird ausschließlich, was Google öffentlich über Ihr Profil hergibt. Google Beiträge,
-            Ihre Website, Ihre Position gegenüber Mitbewerbern und Ihr Umgang mit Bewertungen lassen sich
-            hier nicht automatisch prüfen, sind aber oft die größten Hebel. Genau das sehen wir uns im
-            Gespräch gemeinsam an.
+            <strong>{RESULT_NOTE_TITLE}</strong>
+            {RESULT_NOTE_TEXT}
           </p>
 
           <a className="btn btn-primary widget-button" href={CAL_URL} rel="noreferrer" data-cal-open data-cta-position="gbp_check_ergebnis">
@@ -483,9 +531,16 @@ export default function GBPAuditWidget() {
               <ArrowRight size={18} />
             </span>
           </a>
-          <button className="rescan-button" type="button" onClick={resetScan}>
-            Anderen Eintrag prüfen
-          </button>
+          <div className="result-actions">
+            <button className="rescan-button" type="button" onClick={downloadImage} aria-busy={imageState === "busy"}>
+              <MaterialIcon name="download" size={19} />
+              {imageState === "busy" ? "Bild wird erstellt..." : "Ergebnis als Bild speichern"}
+            </button>
+            <button className="rescan-button" type="button" onClick={resetScan}>
+              Anderen Eintrag prüfen
+            </button>
+          </div>
+          {imageState === "error" && <p className="result-image-error" role="alert">{IMAGE_ERROR_MESSAGE}</p>}
         </div>
       )}
     </div>

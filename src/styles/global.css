@@ -5556,7 +5556,23 @@ textarea.field {
   font-size: 0.9rem;
 }
 
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.results .result-image-error {
+  color: var(--red);
+  text-align: center;
+}
+
 .rescan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   justify-self: center;
   width: fit-content;
   min-height: 2.35rem;
