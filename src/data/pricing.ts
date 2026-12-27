@@ -84,8 +84,8 @@ export const packages: Offer[] = [
     period: "6 Monate Laufzeit",
     interval: "laufzeit",
     termMonths: 6,
-    text: "Wie Growth, aber über 6 Monate, mit mehr Beiträgen, KI-Antworten-Management und monatlichem Strategie-Call.",
-    items: ["Alles aus Growth", "6 Monate aktives Management", "8x Google Posts / Monat", "Review- & KI-Antworten-Management (bis 15 Bewertungen & 10 Fragen / Monat)", "Strategie-Call pro Monat"],
+    text: "Wie Growth, aber über 6 Monate, mit mehr Beiträgen, FAQ-Management und monatlichem Strategie-Call.",
+    items: ["Alles aus Growth", "6 Monate aktives Management", "8x Google Posts / Monat", "Review- & FAQ-Management (bis 15 Bewertungen & 10 Fragen / Monat)", "Strategie-Call pro Monat"],
     includedAddonIds: ["foto-briefing", "konkurrenzanalyse", "review-response", "qa-management"],
   },
 ];
@@ -113,8 +113,8 @@ export const retainers: Offer[] = [
     priceValue: 499,
     period: "/ Monat",
     interval: "monatlich",
-    text: "Wie Care, mit doppelt so vielen Beiträgen und KI-Antworten-Management. Direkter Einstieg inkl. Profil Quick-Check.",
-    items: ["8x Google Posts / Monat", "Review- & KI-Antworten-Management", "Strategie-Call pro Quartal"],
+    text: "Wie Care, mit doppelt so vielen Beiträgen und FAQ-Management. Direkter Einstieg inkl. Profil Quick-Check.",
+    items: ["8x Google Posts / Monat", "Review- & FAQ-Management", "Strategie-Call pro Quartal"],
     includedAddonIds: ["review-response", "qa-management"],
   },
 ];
@@ -177,7 +177,7 @@ export const addons: Addon[] = [
   },
   {
     id: "qa-management",
-    name: "KI-Antworten-Management",
+    name: "FAQ-Management",
     sub: "bis 10 Fragen / Monat",
     price: "€79",
     priceValue: 79,

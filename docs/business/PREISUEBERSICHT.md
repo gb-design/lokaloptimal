@@ -39,7 +39,7 @@ Alle Preise sind **netto, zzgl. 20 % USt.** Die Angebote richten sich nur an Unt
 - Alles aus Growth
 - 6 Monate aktives Management
 - 8x Google Posts pro Monat
-- Review- & KI-Antworten-Management, bis 15 Bewertungen und 10 Fragen pro Monat *(entspricht KI-Antworten-Management, €79/Monat)*
+- Review- & FAQ-Management, bis 15 Bewertungen und 10 Fragen pro Monat *(entspricht FAQ-Management, €79/Monat)*
 - Strategie-Call jeden Monat
 
 ### Im Paket enthaltene Add-ons
@@ -51,7 +51,7 @@ Diese Add-ons sind im jeweiligen Paket schon enthalten. Werden sie zusätzlich g
 | Starter | – | – |
 | Essential | Foto-Briefing, Konkurrenzanalyse | €294 einmalig |
 | Growth | Foto-Briefing, Konkurrenzanalyse, Review-Response | €294 einmalig + €127/Monat |
-| Local Pro | Foto-Briefing, Konkurrenzanalyse, Review-Response, KI-Antworten-Management | €294 einmalig + €206/Monat |
+| Local Pro | Foto-Briefing, Konkurrenzanalyse, Review-Response, FAQ-Management | €294 einmalig + €206/Monat |
 
 ---
 
@@ -69,7 +69,7 @@ Diese Add-ons sind im jeweiligen Paket schon enthalten. Werden sie zusätzlich g
 
 **Pro Care**
 - 8x Google Posts pro Monat
-- Review- & KI-Antworten-Management *(enthält Review-Response und KI-Antworten-Management, Einzelwert €206/Monat)*
+- Review- & FAQ-Management *(enthält Review-Response und FAQ-Management, Einzelwert €206/Monat)*
 - Strategie-Call pro Quartal
 
 ### Pflichtposition beim Direkteinstieg
@@ -97,7 +97,7 @@ Wer nach Growth oder Local Pro in Care oder Pro Care wechselt, bucht das ausdrü
 |---|---|---:|---:|---|
 | Extra Google Posts | +4 Posts / Monat | €167 | €200,40 | monatlich |
 | Review-Response Service | bis 15 Antworten / Monat, jede weitere €6 | €127 | €152,40 | monatlich |
-| KI-Antworten-Management | bis 10 Fragen / Monat | €79 | €94,80 | monatlich |
+| FAQ-Management | bis 10 Fragen / Monat | €79 | €94,80 | monatlich |
 | Landingpage | 1-Pager inkl. 1 Korrekturrunde | €1.197 | €1.436,40 | einmalig |
 | Konkurrenzanalyse | 3 Mitbewerber | €197 | €236,40 | einmalig |
 | Website GEO-Check | KI-Sichtbarkeit (ChatGPT, Perplexity, AI Overviews) | €197 | €236,40 | einmalig |
@@ -132,7 +132,7 @@ Den **Website GEO-Check** gibt es nur als Einzelleistung im Bedarfs-Check, nicht
 | Konkurrenzanalyse | – | ✓ | ✓ | ✓ | – | – |
 | Google Posts | – | 1x gesamt | 4x / Mo | 8x / Mo | 4x / Mo | 8x / Mo |
 | Review-Antworten | – | – | bis 15 / Mo | bis 15 / Mo | nur Monitoring | ✓ |
-| KI-Antworten-Mgmt. | – | – | – | bis 10 / Mo | – | ✓ |
+| FAQ-Management | – | – | – | bis 10 / Mo | – | ✓ |
 | Reporting | – | – | monatl. PDF | monatl. PDF | monatlich | – * |
 | Strategie-Call | – | – | – | monatlich | – | pro Quartal |
 
