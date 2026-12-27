@@ -2207,7 +2207,6 @@ body[data-cal-modal-open] {
 }
 
 .benefit-prefix {
-  margin-right: 0.35em;
   font-size: 0.3em;
   font-weight: 640;
   letter-spacing: 0.02em;
@@ -3211,6 +3210,13 @@ body[data-cal-modal-open] {
   white-space: nowrap;
 }
 
+/* "Jeder Zweite" muss auch auf sehr schmalen Handys in die Card passen. */
+@media (max-width: 380px) {
+  .benefit-stat-value {
+    font-size: 2.05rem;
+  }
+}
+
 .benefit-stat-card.is-wide .benefit-stat-value {
   font-size: clamp(3.8rem, 7.2vw, 5.15rem);
 }
@@ -3344,11 +3350,12 @@ body[data-cal-modal-open] {
   color: white;
 }
 
-.tab-nav button:first-child.active {
+/* Eckenradius gilt in jedem Zustand, damit Hover und aktiver Tab gleich aussehen. */
+.tab-nav button:first-child {
   border-top-left-radius: calc(var(--radius-lg) - 0.45rem);
 }
 
-.tab-nav button:last-child.active {
+.tab-nav button:last-child {
   border-top-right-radius: calc(var(--radius-lg) - 0.45rem);
 }
 
@@ -3393,12 +3400,43 @@ body[data-cal-modal-open] {
 }
 
 .tab-content-head {
+  position: relative;
   display: flex;
   align-items: flex-start;
   flex-direction: column;
   flex-wrap: wrap;
   gap: 1rem;
   min-width: 0;
+}
+
+/* Preisschild: links zugespitzt, mit ausgestanztem Loch. */
+.tab-price {
+  --tag-tip: 1.35rem;
+  position: absolute;
+  top: 0.35rem;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.75rem 1.1rem 0.75rem calc(var(--tag-tip) + 1rem);
+  border-radius: 0 0.7rem 0.7rem 0;
+  background: radial-gradient(circle at calc(var(--tag-tip) + 0.1rem) 50%, white 0.24rem, var(--blue) 0.28rem);
+  clip-path: polygon(var(--tag-tip) 0, 100% 0, 100% 100%, var(--tag-tip) 100%, 0 50%);
+  color: white;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tab-price b {
+  font-size: 1.6rem;
+  font-weight: 820;
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-price span {
+  font-size: 0.85rem;
+  font-weight: 650;
 }
 
 .tab-content-body {
@@ -5844,6 +5882,18 @@ textarea.field {
     flex-direction: row;
   }
 
+  .tab-price {
+    --tag-tip: 1.05rem;
+    position: static;
+    margin-left: auto;
+    padding-block: 0.6rem;
+    padding-right: 0.85rem;
+  }
+
+  .tab-price b {
+    font-size: 1.3rem;
+  }
+
   .tab-content-body {
     gap: 0.72rem;
   }
@@ -6309,13 +6359,11 @@ textarea.field {
     text-align: left;
   }
 
-  .tab-nav button.active,
-  .tab-nav button:first-child.active,
-  .tab-nav button:last-child.active {
+  .tab-nav button:last-child {
     border-radius: 0;
   }
 
-  .tab-nav button:first-child.active {
+  .tab-nav button:first-child {
     border-top-left-radius: calc(var(--radius-lg) - 0.45rem);
     border-top-right-radius: calc(var(--radius-lg) - 0.45rem);
   }

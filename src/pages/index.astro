@@ -51,19 +51,20 @@ const industryColumns = [
 ];
 
 // Zielgruppe ist Österreich: Hier stehen nur Zahlen aus Österreich, jede mit Quelle, Land und Jahr.
-// Neue Zahlen nur mit Primärquelle. Marketagent-Presseaussendung vom 30.08.2018.
+// Neue Zahlen nur mit Primärquelle. Marketagent-Presseaussendung vom 23.05.2023
+// (Erhebung Februar 2023, rund 1.000 Befragte).
 const marketagentSource = {
-  label: "Marketagent, Bewertungsportale im Internet",
-  url: "https://www.ots.at/presseaussendung/OTS_20180830_OTS0066/bewertungsportale-im-internet",
-  note: "Österreich, 2018",
+  label: "Marketagent, Online-Rezensionen: Die Macht der Sterne",
+  url: "https://www.ots.at/presseaussendung/OTS_20230523_OTS0024/online-rezensionen-die-macht-der-sterne",
+  note: "Österreich, 2023",
 };
 
-// Statistik Austria, IKT-Einsatz in Haushalten 2025: rund 40 % nutzten in den drei
-// Monaten vor der Befragung generative KI (2024: 28 %). Belegt im WIFO-Monatsbericht 11/2025.
+// Eurostat, Datensatz isoc_ai_iaiu (Österreich, 16 bis 74 Jahre): 50,8 % nutzten 2026 in den drei
+// Monaten vor der Befragung generative KI (2025: 39,4 %). Erscheint jährlich im Dezember neu.
 const kiSource = {
-  label: "WIFO-Monatsberichte 11/2025",
-  url: "https://www.wifo.ac.at/wp-content/uploads/upload-1063/mb_2025_11_03_digitalisierung.pdf",
-  note: "Österreich, Daten von Statistik Austria",
+  label: "Eurostat, Nutzung generativer KI",
+  url: "https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table?lang=de",
+  note: "Österreich, 2026",
 };
 
 const benefitSources = [marketagentSource, kiSource];
@@ -71,52 +72,46 @@ const benefitSources = [marketagentSource, kiSource];
 const benefits = [
   {
     icon: "reviews",
-    prefix: "rund",
-    value: 78,
-    decimals: 0,
+    value: "86",
     suffix: "%",
     color: "green",
     layout: "half",
     demo: "reviews",
-    text: "würden keinen Handwerker beauftragen und keinen Arzt aufsuchen, der im Internet schlechte Bewertungen hat.",
+    text: "haben wegen einer schlechten Bewertung schon einmal auf einen Kauf oder eine Buchung verzichtet.",
     action: "LokalOptimal macht Ihren Eintrag vollständig und überzeugend.",
   },
   {
     icon: "smart_toy",
-    prefix: "rund",
-    value: 40,
-    decimals: 0,
-    suffix: "%",
+    prefix: "Jeder",
+    value: "Zweite",
     color: "blue",
     layout: "half",
     demo: "chat",
-    text: "nutzen in Österreich KI wie ChatGPT.",
-    note: "Vor einem Jahr waren es 28 %.",
+    text: "nutzt in Österreich KI wie ChatGPT.",
+    note: "Genau 50,8 %. Vor einem Jahr waren es 39,4 %.",
     action: "LokalOptimal macht Ihren Eintrag auch für KI klar lesbar.",
   },
   {
     icon: "star",
-    prefix: "rund",
-    value: 61,
-    decimals: 0,
-    suffix: "%",
+    // Quelle: "Mindestens 4 sollten es [...] schon sein, damit sie ein Produkt bzw. Unternehmen in Betracht ziehen."
+    prefix: "mind.",
+    value: "4",
+    suffix: "Sterne",
     color: "amber",
     layout: "half",
     demo: "rate",
-    text: "finden die Anzahl der Bewertungen pro Anbieter entscheidend.",
+    text: "sollte ein Unternehmen haben, damit Kunden es in Betracht ziehen.",
     action: "Der QR-Aufsteller von LokalOptimal macht es zufriedenen Kunden leicht, Sie zu bewerten.",
   },
   {
     icon: "forum",
-    prefix: "rund",
-    value: 65,
-    decimals: 0,
+    value: "55",
     suffix: "%",
     color: "red",
     layout: "half",
     demo: "reply",
-    text: "finden die Aktualität der Bewertungen entscheidend.",
-    action: "In Growth, Local Pro und Pro Care beantworte ich Ihre Bewertungen persönlich, oder Sie buchen den Review-Response Service einzeln.",
+    text: "finden es maßgeblich, ob Unternehmen auf Lob und Kritik reagieren.",
+    action: "In Growth, Local Pro und Pro Care kümmere ich mich um die Antworten auf Ihre Bewertungen, oder Sie buchen den Review-Response Service einzeln.",
   },
 ];
 
@@ -220,6 +215,7 @@ const caseSurfaces = [
 const tabs = [
   {
     name: "QR Review Trigger",
+    addonId: "qr-review-trigger",
     title: "QR Review Trigger",
     subtitle: "Mehr Bewertungen, ohne jedes Mal nachzufragen.",
     icon: "qr_code_2",
@@ -230,6 +226,7 @@ const tabs = [
   },
   {
     name: "Google Beiträge",
+    addonId: "extra-posts",
     title: "Google Beiträge",
     subtitle: "Aktuelle Angebote und News direkt bei Google.",
     icon: "article",
@@ -240,6 +237,7 @@ const tabs = [
   },
   {
     name: "Landingpages",
+    addonId: "landingpage",
     title: "Landingpages",
     subtitle: "Wenn der Klick nicht ins Leere laufen soll.",
     icon: "wysiwyg",
@@ -248,7 +246,7 @@ const tabs = [
     points: ["Kompakte Seite für Unternehmen ohne starke Website.", "Klarer Aufbau mit Leistungen, Vertrauen und Kontaktmöglichkeit.", "Führt vom Google-Profil direkt zur Anfrage."],
     closingText: "Für Profile, die mehr leisten sollen, als nur gefunden zu werden.",
   },
-];
+].map((tab) => ({ ...tab, addon: addons.find((addon) => addon.id === tab.addonId) }));
 
 const faqs = [
   {
@@ -460,7 +458,7 @@ const homeStructuredData = [
           </li>
           <li>
             <span class="trust-icon material-symbols-rounded" aria-hidden="true">event_repeat</span>
-            <div><strong>Monatlich kündbar</strong><span>Keine lange Vertragsbindung.</span></div>
+            <div><strong>Monatlich kündbar</strong><span>Keine lange Vertragsbindung. Mit Ausnahme der Pakete Growth und Local Pro.</span></div>
           </li>
           <li>
             <span class="trust-icon material-symbols-rounded" aria-hidden="true">handshake</span>
@@ -548,8 +546,8 @@ const homeStructuredData = [
               <span class="benefit-stat-icon material-symbols-rounded" aria-hidden="true">{benefit.icon}</span>
               <strong class="benefit-stat-value">
                 {benefit.prefix && <small class="benefit-prefix">{benefit.prefix}</small>}
-                <span>{benefit.value.toLocaleString("de-DE", { minimumFractionDigits: benefit.decimals, maximumFractionDigits: benefit.decimals })}</span>
-                <small>{benefit.suffix}</small>
+                <span>{benefit.value}</span>
+                {benefit.suffix && <small>{benefit.suffix}</small>}
               </strong>
             </div>
             <p>
@@ -755,7 +753,7 @@ const homeStructuredData = [
       <div class="container-wide case-layout">
         <header class="case-intro">
           <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">stethoscope</span>Fallbeispiel · Wien 19</span>
-          <h2 class="h2" id="case-title">Neue Ordination, neuer Google-Eintrag: seit Mai 271‑mal aufgerufen.</h2>
+          <h2 class="h2" id="case-title">Neue Ordination, neuer Google-Eintrag: seit Mai, 271x aufgerufen.</h2>
           <p class="lead">Vorher gab es keinen Eintrag. Jetzt finden Patientinnen und Patienten alles Wichtige direkt bei Google.</p>
         </header>
 
@@ -954,6 +952,12 @@ const homeStructuredData = [
                 <div class="tab-content-head">
                   <span class="tab-icon material-symbols-rounded" aria-hidden="true">{tab.icon}</span>
                   <h3>{tab.title}</h3>
+                  {tab.addon && (
+                    <p class="tab-price">
+                      <b>{tab.addon.price}</b>
+                      <span>{tab.addon.period}</span>
+                    </p>
+                  )}
                 </div>
                 <div class="tab-content-body">
                   <strong>{tab.subtitle}</strong>
