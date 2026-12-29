@@ -215,7 +215,7 @@ Die Antworten auf die zwei neuen Fragen müssen von Ihnen kommen, weil sie Ihren
 - Die E-Mail-Adresse steht nur versteckt im Paket-Finder, nicht im Kontaktbereich.
 - Der Gründer erscheint erst im letzten Abschnitt.
 
-**Vorschlag:** In der Kontaktkarte ergänzen: „lokaloptimal@gmail.com“ und „Antwort innerhalb von 24 Stunden“. Die Antwortzeit steht bereits in `BedarfsCheck.tsx:192`, bitte nur übernehmen, wenn sie für alle Wege gilt.
+**Vorschlag:** In der Kontaktkarte ergänzen: „kontakt@lokaloptimal.at“ und „Antwort innerhalb von 24 Stunden“. Die Antwortzeit steht bereits in `BedarfsCheck.tsx:192`, bitte nur übernehmen, wenn sie für alle Wege gilt.
 
 Eine Telefonnummer empfehle ich bewusst nicht, weil Sie am 25.10.2026 dagegen entschieden haben.
 

@@ -464,7 +464,7 @@ export default function BedarfsCheck() {
       )}
 
       <p className="bc-footnote">
-        Unsicher, was passt? <a href="mailto:lokaloptimal@gmail.com">Schreiben Sie mir direkt</a> – oder buchen Sie ein <button type="button" className="bc-footnote-link" data-cal-open data-cta-position="paket_finder">kostenloses Erstgespräch</button>. Alle Preise sind Endpreise. Angebote richten sich an Unternehmen (B2B).
+        Unsicher, was passt? <a href="mailto:kontakt@lokaloptimal.at">Schreiben Sie mir direkt</a> – oder buchen Sie ein <button type="button" className="bc-footnote-link" data-cal-open data-cta-position="paket_finder">kostenloses Erstgespräch</button>. Alle Preise sind Endpreise. Angebote richten sich an Unternehmen (B2B).
       </p>
     </div>
   );
