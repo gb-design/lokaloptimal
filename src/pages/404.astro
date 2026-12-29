@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/Icon.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -15,13 +16,13 @@ import Footer from "@/components/Footer.astro";
   <main>
     <section class="section">
       <div class="container section-heading">
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">search_off</span>Fehler 404</span>
+        <span class="eyebrow"><Icon name="search_off_bold" />Fehler 404</span>
         <h1 class="h2">Diese Seite gibt es <span class="text-blue">nicht (mehr)</span></h1>
         <p class="lead">Der Link ist vermutlich veraltet oder enthält einen Tippfehler. Über die Startseite finden Sie alle Leistungen und Preise.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/">
             Zur Startseite
-            <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+            <span class="btn-icon"><Icon name="arrow_forward" /></span>
           </a>
           <a class="learn-link" href="/#kontakt">Kontakt aufnehmen</a>
         </div>

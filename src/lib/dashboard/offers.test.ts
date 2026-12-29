@@ -15,6 +15,12 @@ describe("Offer snapshots", () => {
     expect(calculateOfferTotals(items)).toEqual({ once: 147, monthly: 399 });
   });
 
+  it("lässt die Gebühr weg, wenn der Kunde aus Growth oder Local Pro kommt", () => {
+    const items = buildOfferItems("care", [], true);
+    expect(items.map((item) => item.catalogItemId)).toEqual(["care"]);
+    expect(calculateOfferTotals(items)).toEqual({ once: 0, monthly: 399 });
+  });
+
   it("does not add included or duplicate add-ons twice", () => {
     const items = buildOfferItems("growth", ["review-response", "review-response", "landingpage"]);
     expect(items.filter((item) => item.catalogItemId === "review-response")).toHaveLength(0);
@@ -44,6 +50,7 @@ describe("Katalogauswahl aus gespeicherten Positionen", () => {
     expect(selectionFromItems(asRows(buildOfferItems("starter", ["landingpage"])))).toEqual({
       offerId: "starter",
       addonIds: ["landingpage"],
+      followsPackage: false,
     });
   });
 
@@ -52,6 +59,7 @@ describe("Katalogauswahl aus gespeicherten Positionen", () => {
     expect(selectionFromItems(asRows(buildOfferItems("care", [])))).toEqual({
       offerId: "care",
       addonIds: [],
+      followsPackage: false,
     });
   });
 
@@ -59,20 +67,22 @@ describe("Katalogauswahl aus gespeicherten Positionen", () => {
     expect(selectionFromItems(asRows(buildOfferItems(null, ["qr-review-trigger"])))).toEqual({
       offerId: null,
       addonIds: ["qr-review-trigger"],
+      followsPackage: false,
     });
   });
 
   it("bleibt über Speichern und erneutes Bearbeiten stabil", () => {
-    const cases: Array<[string | null, string[]]> = [
+    const cases: Array<[string | null, string[], boolean?]> = [
       ["starter", ["landingpage"]],
       ["care", []],
+      ["care", ["landingpage"], true],
       ["growth", ["landingpage"]],
       [null, ["qr-review-trigger", "geo-check"]],
     ];
-    for (const [offerId, addonIds] of cases) {
-      const first = buildOfferItems(offerId, addonIds);
+    for (const [offerId, addonIds, followsPackage] of cases) {
+      const first = buildOfferItems(offerId, addonIds, followsPackage);
       const selection = selectionFromItems(asRows(first));
-      const second = buildOfferItems(selection.offerId, selection.addonIds);
+      const second = buildOfferItems(selection.offerId, selection.addonIds, selection.followsPackage);
       expect(second.map((item) => item.catalogItemId)).toEqual(first.map((item) => item.catalogItemId));
     }
   });

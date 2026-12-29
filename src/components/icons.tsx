@@ -1,8 +1,48 @@
 import type { HTMLAttributes } from "react";
+import {
+  ICON_VIEW_BOX,
+  arrow_forward,
+  autorenew,
+  check,
+  check_circle_bold,
+  download,
+  extension,
+  forum_bold,
+  info,
+  mark_email_read,
+  restart_alt,
+  rocket_launch,
+  star_bold,
+  trending_up,
+  verified_user,
+  verified_user_bold,
+} from "../lib/icon-paths";
 
-type IconProps = HTMLAttributes<HTMLSpanElement> & { name?: string; size?: number };
+// Nur die Icons der React-Komponenten: Diese Liste landet im Browser-Bundle.
+// Astro-Seiten verwenden Icon.astro.
+export const islandIconPaths = {
+  arrow_forward,
+  autorenew,
+  check,
+  check_circle_bold,
+  download,
+  extension,
+  forum_bold,
+  info,
+  mark_email_read,
+  restart_alt,
+  rocket_launch,
+  star_bold,
+  trending_up,
+  verified_user,
+  verified_user_bold,
+};
 
-export function MaterialIcon({ name = "arrow_forward", size = 20, className = "", style, ...props }: IconProps) {
+export type IslandIconName = keyof typeof islandIconPaths;
+
+type IconProps = HTMLAttributes<HTMLSpanElement> & { size?: number };
+
+export function MaterialIcon({ name, size = 20, className = "", style, ...props }: IconProps & { name: IslandIconName }) {
   return (
     <span
       className={`material-symbols-rounded ${className}`.trim()}
@@ -10,51 +50,13 @@ export function MaterialIcon({ name = "arrow_forward", size = 20, className = ""
       style={{ fontSize: size, ...style }}
       {...props}
     >
-      {name}
+      <svg viewBox={ICON_VIEW_BOX}>
+        <path d={islandIconPaths[name]} />
+      </svg>
     </span>
   );
 }
 
 export function ArrowRight(props: IconProps) {
   return <MaterialIcon name="arrow_forward" {...props} />;
-}
-
-export function Calendar(props: IconProps) {
-  return <MaterialIcon name="calendar_month" {...props} />;
-}
-
-export function Check(props: IconProps) {
-  return <MaterialIcon name="check_circle" {...props} />;
-}
-
-export function Star(props: IconProps) {
-  return <MaterialIcon name="star" {...props} />;
-}
-
-export function Store(props: IconProps) {
-  return <MaterialIcon name="storefront" {...props} />;
-}
-
-export function MapPin(props: IconProps) {
-  return <MaterialIcon name="location_on" {...props} />;
-}
-
-export function Shield(props: IconProps) {
-  return <MaterialIcon name="verified_user" {...props} />;
-}
-
-export function Lightning(props: IconProps) {
-  return <MaterialIcon name="bolt" {...props} />;
-}
-
-export function Route(props: IconProps) {
-  return <MaterialIcon name="route" {...props} />;
-}
-
-export function Handshake(props: IconProps) {
-  return <MaterialIcon name="handshake" {...props} />;
-}
-
-export function Message(props: IconProps) {
-  return <MaterialIcon name="forum" {...props} />;
 }

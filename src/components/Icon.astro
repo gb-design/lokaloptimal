@@ -1,0 +1,15 @@
+---
+// Icon als Inline-SVG für Astro-Seiten. In React-Komponenten MaterialIcon aus icons.tsx verwenden.
+// Größe und Farbe kommen per CSS über font-size und color. Neue Icons: scripts/generate-icons.py.
+import { ICON_VIEW_BOX, iconPaths, type IconName } from "@/lib/icon-paths";
+
+interface Props {
+  name: IconName;
+  class?: string;
+  as?: "span" | "i";
+}
+
+const { name, class: className, as: Tag = "span" } = Astro.props;
+---
+
+<Tag class:list={["material-symbols-rounded", className]} aria-hidden="true"><svg viewBox={ICON_VIEW_BOX}><path d={iconPaths[name]}></path></svg></Tag>

@@ -1,7 +1,7 @@
 // Zeichnet das Ergebnis des Gratis-Checks als PNG mit transparentem Hintergrund.
 //
-// Bewusst direkt auf ein Canvas statt über eine Screenshot-Bibliothek: Die müsste die Icon-Schrift
-// (über 5 MB) ins Bild einbetten. Hier werden die bereits geladenen Schriften der Seite verwendet.
+// Bewusst direkt auf ein Canvas statt über eine Screenshot-Bibliothek: Die müsste die Schriften
+// ins Bild einbetten. Hier werden die bereits geladenen Schriften der Seite verwendet.
 //
 // Diese Datei landet im öffentlichen Bundle: keine Imports aus lib/dashboard/, Supabase oder astro:env.
 // Das Bild entsteht nur im Browser, es wird nichts übertragen oder gespeichert.
@@ -14,7 +14,7 @@ export type AuditImageData = {
   label: string;
   headline: string;
   intro: string;
-  rows: { glyph: string; label: string; status: string; tone: AuditImageTone; hint: string }[];
+  rows: { iconPath: string; label: string; status: string; tone: AuditImageTone; hint: string }[];
   noteTitle: string;
   noteText: string;
   date: Date;
@@ -26,7 +26,6 @@ const CARD_WIDTH = 653;
 const MARGIN = 36;
 const PADDING = 32;
 const TEXT_FONT = '"Google Sans", "Segoe UI", sans-serif';
-const ICON_FONT = '"Material Symbols Rounded Variable"';
 
 /** Bricht Text an Leerzeichen um. Zu lange Einzelwörter werden zeichenweise geteilt. */
 export function wrapText(text: string, maxWidth: number, measure: (value: string) => number): string[] {
@@ -70,11 +69,7 @@ export function auditImageFileName(businessName: string): string {
 }
 
 export async function renderAuditImage(data: AuditImageData): Promise<Blob> {
-  const glyphs = data.rows.map((row) => row.glyph).join("");
-  await Promise.all([
-    ...[400, 600, 700].map((weight) => document.fonts.load(`${weight} 16px ${TEXT_FONT}`)),
-    document.fonts.load(`600 18px ${ICON_FONT}`, glyphs),
-  ]);
+  await Promise.all([400, 600, 700].map((weight) => document.fonts.load(`${weight} 16px ${TEXT_FONT}`)));
 
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -89,8 +84,8 @@ export async function renderAuditImage(data: AuditImageData): Promise<Blob> {
   const blue = color("blue");
   const toneColor: Record<AuditImageTone, string> = { good: color("green"), warn: color("amber"), bad: color("red") };
 
-  const setFont = (size: number, weight: number, family = TEXT_FONT) => {
-    ctx.font = `${weight} ${size}px ${family}`;
+  const setFont = (size: number, weight: number) => {
+    ctx.font = `${weight} ${size}px ${TEXT_FONT}`;
   };
   const wrap = (text: string, width: number, size: number, weight: number) => {
     setFont(size, weight);
@@ -198,10 +193,13 @@ export async function renderAuditImage(data: AuditImageData): Promise<Blob> {
       ctx.stroke();
     }
     const middle = y + 26;
-    setFont(18, 600, ICON_FONT);
+    // Icon-Pfade liegen in einem 960er-Raster mit y von -960 bis 0 (ICON_VIEW_BOX).
+    ctx.save();
+    ctx.translate(left + 16, middle + 9);
+    ctx.scale(18 / 960, 18 / 960);
     ctx.fillStyle = blue;
-    ctx.textAlign = "center";
-    ctx.fillText(row.glyph, left + 25, middle);
+    ctx.fill(new Path2D(row.iconPath));
+    ctx.restore();
     text(row.label, rowTextX, middle, 16, 600, ink);
     ctx.fillStyle = toneColor[row.tone];
     ctx.beginPath();

@@ -148,25 +148,20 @@ svg {
   max-width: 100%;
 }
 
-/* Icon-Schrift lokal via @fontsource-variable/material-symbols-rounded (full.css, alle Achsen).
-   Basisregeln ersetzen die frueher von Google Fonts gelieferte Klasse. */
+/* Icons sind Inline-SVGs (Icon.astro, icons.tsx). font-size bestimmt die Größe, color die Farbe. */
 .material-symbols-rounded {
   display: inline-grid;
   place-items: center;
-  direction: ltr;
-  font-family: "Material Symbols Rounded Variable";
-  font-weight: 520;
-  font-style: normal;
   font-size: 24px;
   line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: nowrap;
-  word-wrap: normal;
-  font-feature-settings: "liga";
-  -webkit-font-feature-settings: "liga";
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+}
+
+.material-symbols-rounded > svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  max-width: none;
+  fill: currentColor;
 }
 
 .container,
@@ -212,11 +207,6 @@ svg {
 
 .eyebrow .material-symbols-rounded {
   font-size: 1rem;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .hero-eyebrow {
@@ -1802,11 +1792,6 @@ body[data-cal-modal-open] {
   background: var(--soft-blue);
   color: var(--blue);
   font-size: 1.375rem;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 24;
 }
 
 .trust-cards div {
@@ -1848,11 +1833,6 @@ body[data-cal-modal-open] {
 .expert-badge .material-symbols-rounded {
   color: #fbbc04;
   font-size: 1.35rem;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 24;
 }
 
 .hero-copy .hero-subline {
@@ -2195,7 +2175,7 @@ body[data-cal-modal-open] {
 .benefit-action .material-symbols-rounded {
   color: var(--blue);
   font-size: 1.15em;
-  line-height: 1.3;
+  height: 1.3em;
 }
 
 .benefit-note {
@@ -2274,11 +2254,6 @@ body[data-cal-modal-open] {
 .review-stars .material-symbols-rounded {
   color: var(--line);
   font-size: 1rem;
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .review-stars .material-symbols-rounded.is-on {
@@ -2332,20 +2307,10 @@ body[data-cal-modal-open] {
 
 .rate-base {
   color: color-mix(in oklch, var(--amber), black 18%);
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 40;
 }
 
 .rate-fill {
   color: var(--amber);
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 40;
   clip-path: inset(0 calc((1 - var(--fill, 0)) * 100%) 0 0);
   transition: clip-path 140ms var(--ease);
 }
@@ -2362,11 +2327,6 @@ body[data-cal-modal-open] {
   z-index: 3;
   color: color-mix(in oklch, var(--amber), black 6%);
   font-size: 0.85rem;
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 20;
   pointer-events: none;
 }
 
@@ -2566,7 +2526,11 @@ body[data-cal-modal-open] {
 
 .addon-autoplay-toggle .material-symbols-rounded {
   font-size: 1.4rem;
-  font-variation-settings: "FILL" 1;
+}
+
+.addon-autoplay-toggle:not(.is-stopped) .icon-play,
+.addon-autoplay-toggle.is-stopped .icon-pause {
+  display: none;
 }
 
 .addon-autoplay-toggle:hover {
@@ -2843,11 +2807,6 @@ body[data-cal-modal-open] {
   color: var(--blue);
   font-size: 1.28rem;
   font-style: normal;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 24;
 }
 
 @keyframes industry-marquee-up {
@@ -3018,11 +2977,6 @@ body[data-cal-modal-open] {
 .future-observation-label .material-symbols-rounded {
   color: var(--blue);
   font-size: 1rem;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .future-observation p {
@@ -3062,11 +3016,6 @@ body[data-cal-modal-open] {
 
 .stars .material-symbols-rounded {
   font-size: 1.1rem;
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .benefit-bento {
@@ -3190,11 +3139,6 @@ body[data-cal-modal-open] {
   background: color-mix(in oklch, var(--stat-color), white 74%);
   color: color-mix(in oklch, var(--stat-color), black 18%);
   font-size: clamp(1.45rem, 2.4vw, 1.7rem);
-  font-variation-settings:
-    "FILL" var(--icon-fill, 0),
-    "wght" 600,
-    "GRAD" 0,
-    "opsz" 24;
 }
 
 .benefit-stat-value {
@@ -3259,11 +3203,6 @@ body[data-cal-modal-open] {
 
 .benefit-stat-card.tone-blue {
   --stat-color: var(--blue);
-}
-
-.benefit-stat-card.tone-amber .benefit-stat-icon,
-.benefit-stat-card.tone-blue .benefit-stat-icon {
-  --icon-fill: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3454,11 +3393,6 @@ body[data-cal-modal-open] {
   background: color-mix(in oklch, var(--blue), white 78%);
   color: var(--blue);
   font-size: 1.8rem;
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 32;
 }
 
 .tab-content h3 {
@@ -3660,11 +3594,6 @@ body[data-cal-modal-open] {
 
 .recommended .material-symbols-rounded {
   font-size: 0.95rem;
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 680,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .price-card.featured {
@@ -4547,7 +4476,7 @@ body[data-cal-modal-open] {
     padding-inline: 0;
   }
 
-  .bc-reset span {
+  .bc-reset span:not(.material-symbols-rounded) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -5455,11 +5384,6 @@ textarea.field {
 
 .category-row .material-symbols-rounded {
   color: var(--blue);
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 620,
-    "GRAD" 0,
-    "opsz" 20;
 }
 
 .category-row > span:nth-child(2) {
@@ -6605,11 +6529,6 @@ textarea.field {
   bottom: 0.9rem;
   color: var(--red);
   font-size: 2.2rem;
-  font-variation-settings:
-    "FILL" 1,
-    "wght" 500,
-    "GRAD" 0,
-    "opsz" 40;
 }
 
 .gbp-head {

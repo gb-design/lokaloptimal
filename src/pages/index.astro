@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Header from "@/components/Header.astro";
+import Icon from "@/components/Icon.astro";
 import Footer from "@/components/Footer.astro";
 import MotionScript from "@/components/MotionScript.astro";
 import HeroProfileCard from "@/components/HeroProfileCard.astro";
@@ -9,6 +10,7 @@ import GBPAuditWidget from "@/components/GBPAuditWidget";
 import ContactForm from "@/components/ContactForm";
 import BedarfsCheck from "@/components/BedarfsCheck";
 import { addons, formatEuro, packages, quickCheck, retainers } from "@/data/pricing";
+import type { IconName } from "@/lib/icon-paths";
 import addonArticlesImage from "../../assets/avif/addon-articles.avif";
 import addonLandingpageImage from "../../assets/avif/addon-landingpage.avif";
 import addonQrImage from "../../assets/avif/addon-qr.avif";
@@ -19,24 +21,24 @@ const siteUrl = Astro.site!.origin;
 const homeTitle = "Google Business Profil Optimierung Österreich | LokalOptimal";
 const homeDescription = "Mehr Anrufe über Google Maps: LokalOptimal richtet Ihr Google Business Profil ein und hält es aktuell. Festpreise ab €347, kostenloser Check, Österreich.";
 
-const industries = [
-  ["Notar", "business_center"],
-  ["Hausarzt", "medical_services"],
-  ["Internist", "stethoscope"],
-  ["Anwalt", "balance"],
-  ["Steuerberater", "query_stats"],
-  ["Agenturen", "hub"],
-  ["Tierarzt", "pets"],
-  ["Autohändler", "directions_car"],
-  ["Handwerker", "construction"],
-  ["Installateur", "shower"],
-  ["Wellness", "spa"],
-  ["Zahnarzt", "dentistry"],
-  ["Restaurants", "restaurant"],
-  ["Friseure", "content_cut"],
-  ["Frauenarzt", "gynecology"],
-  ["Fitness Studio", "fitness_center"],
-  ["Cafes", "local_cafe"],
+const industries: [string, IconName][] = [
+  ["Notar", "business_center_bold"],
+  ["Hausarzt", "medical_services_bold"],
+  ["Internist", "stethoscope_bold"],
+  ["Anwalt", "balance_bold"],
+  ["Steuerberater", "query_stats_bold"],
+  ["Agenturen", "hub_bold"],
+  ["Tierarzt", "pets_bold"],
+  ["Autohändler", "directions_car_bold"],
+  ["Handwerker", "construction_bold"],
+  ["Installateur", "shower_bold"],
+  ["Wellness", "spa_bold"],
+  ["Zahnarzt", "dentistry_bold"],
+  ["Restaurants", "restaurant_bold"],
+  ["Friseure", "content_cut_bold"],
+  ["Frauenarzt", "gynecology_bold"],
+  ["Fitness Studio", "fitness_center_bold"],
+  ["Cafes", "local_cafe_bold"],
 ];
 
 const industryColumns = [
@@ -71,7 +73,7 @@ const benefitSources = [marketagentSource, kiSource];
 
 const benefits = [
   {
-    icon: "reviews",
+    icon: "reviews_bold" as const,
     value: "86",
     suffix: "%",
     color: "green",
@@ -81,7 +83,7 @@ const benefits = [
     action: "LokalOptimal macht Ihren Eintrag vollständig und überzeugend.",
   },
   {
-    icon: "smart_toy",
+    icon: "smart_toy_bold" as const,
     prefix: "Jeder",
     value: "Zweite",
     color: "blue",
@@ -92,7 +94,7 @@ const benefits = [
     action: "LokalOptimal macht Ihren Eintrag auch für KI klar lesbar.",
   },
   {
-    icon: "star",
+    icon: "star_bold" as const,
     // Quelle: "Mindestens 4 sollten es [...] schon sein, damit sie ein Produkt bzw. Unternehmen in Betracht ziehen."
     prefix: "mind.",
     value: "4",
@@ -104,7 +106,7 @@ const benefits = [
     action: "Der QR-Aufsteller von LokalOptimal macht es zufriedenen Kunden leicht, Sie zu bewerten.",
   },
   {
-    icon: "forum",
+    icon: "forum_bold" as const,
     value: "55",
     suffix: "%",
     color: "red",
@@ -194,9 +196,9 @@ const caseStudy = {
     meta: "Chirurg · Wien 19",
     verified: "Verifiziert im Mai 2026",
     actions: [
-      { label: "Anrufen", icon: "call" },
-      { label: "Route", icon: "directions" },
-      { label: "Website", icon: "language" },
+      { label: "Anrufen", icon: "call" as const },
+      { label: "Route", icon: "directions" as const },
+      { label: "Website", icon: "language" as const },
     ],
     filled: ["Fotos", "Öffnungszeiten", "Leistungen"],
   },
@@ -218,7 +220,7 @@ const tabs = [
     addonId: "qr-review-trigger",
     title: "QR Review Trigger",
     subtitle: "Mehr Bewertungen, ohne jedes Mal nachzufragen.",
-    icon: "qr_code_2",
+    icon: "qr_code_2_bold" as const,
     image: addonQrImage.src,
     imageAlt: "Vorschau eines QR-Code-Aufstellers, der Kunden direkt zur Google-Bewertung führt.",
     points: ["Kundinnen und Kunden direkt vor Ort zur Bewertung führen.", "Der QR-Code öffnet den Bewertungsprozess ohne Umwege.", "Mit Ihrem Logo und einem klaren Aufruf gestaltet."],
@@ -229,7 +231,7 @@ const tabs = [
     addonId: "extra-posts",
     title: "Google Beiträge",
     subtitle: "Aktuelle Angebote und News direkt bei Google.",
-    icon: "article",
+    icon: "article_bold" as const,
     image: addonArticlesImage.src,
     imageAlt: "Vorschau geplanter Google-Beiträge mit aktuellen Angeboten und Profil-Updates.",
     points: ["Regelmäßige Updates direkt im Google Business Profil veröffentlichen.", "Angebote, News oder saisonale Aktionen sichtbar platzieren.", "Ein aktives Profil wirkt gepflegter."],
@@ -240,7 +242,7 @@ const tabs = [
     addonId: "landingpage",
     title: "Landingpages",
     subtitle: "Wenn der Klick nicht ins Leere laufen soll.",
-    icon: "wysiwyg",
+    icon: "wysiwyg_bold" as const,
     image: addonLandingpageImage.src,
     imageAlt: "Vorschau einer kompakten Landingpage als Anschlussstrecke vom Google-Profil zur Anfrage.",
     points: ["Kompakte Seite für Unternehmen ohne starke Website.", "Klarer Aufbau mit Leistungen, Vertrauen und Kontaktmöglichkeit.", "Führt vom Google-Profil direkt zur Anfrage."],
@@ -430,7 +432,7 @@ const homeStructuredData = [
             <div class="hero-actions">
               <a class="btn btn-primary" href={calUrl} rel="noreferrer" data-cal-open data-cta-position="hero">
                 Kostenloses Erstgespräch buchen
-                <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                <span class="btn-icon"><Icon name="arrow_forward" /></span>
               </a>
             </div>
           </div>
@@ -449,19 +451,19 @@ const homeStructuredData = [
       <div class="container-wide">
         <ul class="trust-cards" data-reveal>
           <li>
-            <span class="trust-icon material-symbols-rounded" aria-hidden="true">payments</span>
+            <Icon name="payments" class="trust-icon" />
             <div><strong>Festpreise ab <span class="text-blue">{formatEuro(packages[0].priceValue)}</span></strong><span>Sie wissen vorher, was es kostet.</span></div>
           </li>
           <li>
-            <span class="trust-icon material-symbols-rounded" aria-hidden="true">person</span>
+            <Icon name="person" class="trust-icon" />
             <div><strong>Ein persönlicher Ansprechpartner</strong><span>Sie sprechen immer direkt mit mir.</span></div>
           </li>
           <li>
-            <span class="trust-icon material-symbols-rounded" aria-hidden="true">event_repeat</span>
+            <Icon name="event_repeat" class="trust-icon" />
             <div><strong>Monatlich kündbar</strong><span>Keine lange Vertragsbindung. Mit Ausnahme der Pakete Growth und Local Pro.</span></div>
           </li>
           <li>
-            <span class="trust-icon material-symbols-rounded" aria-hidden="true">handshake</span>
+            <Icon name="handshake" class="trust-icon" />
             <div><strong>Erstgespräch unverbindlich</strong><span>30 Minuten, kostenlos.</span></div>
           </li>
         </ul>
@@ -471,7 +473,7 @@ const homeStructuredData = [
     <section class="section steps-section" id="ablauf" aria-labelledby="steps-title" data-reveal>
       <div class="container-wide steps-layout">
         <header class="steps-intro">
-          <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">route</span>So funktioniert's</span>
+          <span class="eyebrow"><Icon name="route_bold" />So funktioniert's</span>
           <h2 class="h2" id="steps-title">Ihr Google-Eintrag ist oft der erste Eindruck – noch bevor jemand Ihre Tür sieht.</h2>
           <p class="lead">Wer einen Friseur, eine Ärztin oder einen Installateur in der Nähe sucht, entscheidet meist direkt bei Google: Wer hat gute Bewertungen? Wer hat aktuelle Fotos und die richtigen Öffnungszeiten? Viele Einträge werden einmal angelegt und dann vergessen. Genau dort gehen Anrufe an den Mitbewerber verloren – oft ohne dass Sie es merken.</p>
         </header>
@@ -506,7 +508,7 @@ const homeStructuredData = [
     <section class="section industries-section" data-reveal>
       <div class="container industries-grid">
         <div>
-          <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Für lokale Unternehmen</span>
+          <span class="eyebrow"><Icon name="storefront_bold" />Für lokale Unternehmen</span>
           <h2 class="h2">Mehr Sichtbarkeit für jede Branche</h2>
           <p class="lead"><strong>LokalOptimal</strong> macht Betriebe dort sichtbar, wo Kund:innen aktiv suchen: auf Google.</p>
         </div>
@@ -518,7 +520,7 @@ const homeStructuredData = [
                   <div class="industry-group" aria-hidden={groupIndex === 1 ? "true" : undefined}>
                     {column.items.map(([industry, icon]) => (
                       <span class="industry-pill">
-                        <i class="material-symbols-rounded" aria-hidden="true">{icon}</i>{industry}
+                        <Icon as="i" name={icon} />{industry}
                       </span>
                     ))}
                   </div>
@@ -533,7 +535,7 @@ const homeStructuredData = [
     <section class="section benefits-section" id="vorteile" data-reveal>
       <div class="container section-heading">
         <span class="stars" aria-label="Fünf Sterne">
-          {Array.from({ length: 5 }).map(() => <span class="material-symbols-rounded" aria-hidden="true">star</span>)}
+          {Array.from({ length: 5 }).map(() => <Icon name="star_fill" />)}
         </span>
         <h2 class="h2">Was Kunden prüfen, bevor sie anrufen</h2>
         <p class="lead">Zahlen aus Österreich zu Bewertungen und KI-Nutzung, und was LokalOptimal daraus für Ihren Betrieb macht.</p>
@@ -543,7 +545,7 @@ const homeStructuredData = [
           <article class={`benefit-stat-card is-${benefit.layout} tone-${benefit.color}`}>
             <div class="benefit-shape" aria-hidden="true"></div>
             <div class="benefit-stat-head">
-              <span class="benefit-stat-icon material-symbols-rounded" aria-hidden="true">{benefit.icon}</span>
+              <Icon name={benefit.icon} class="benefit-stat-icon" />
               <strong class="benefit-stat-value">
                 {benefit.prefix && <small class="benefit-prefix">{benefit.prefix}</small>}
                 <span>{benefit.value}</span>
@@ -566,7 +568,7 @@ const homeStructuredData = [
                           <li class="review-card">
                             <span class="review-stars">
                               {Array.from({ length: 5 }).map((_, i) => (
-                                <span class={`material-symbols-rounded${i < review.stars ? " is-on" : ""}`}>star</span>
+                                <Icon name="star_fill" class={i < review.stars ? "is-on" : undefined} />
                               ))}
                             </span>
                             <strong>{review.name}</strong>
@@ -594,8 +596,8 @@ const homeStructuredData = [
                   >
                     {Array.from({ length: 5 }).map(() => (
                       <span class="rate-star">
-                        <span class="material-symbols-rounded rate-base" aria-hidden="true">star</span>
-                        <span class="material-symbols-rounded rate-fill" aria-hidden="true">star</span>
+                        <Icon name="star" class="rate-base" />
+                        <Icon name="star_fill" class="rate-fill" />
                       </span>
                     ))}
                   </div>
@@ -610,7 +612,7 @@ const homeStructuredData = [
                   <div class="review-card">
                     <span class="review-stars">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <span class={`material-symbols-rounded${i < replyExample.stars ? " is-on" : ""}`}>star</span>
+                        <Icon name="star_fill" class={i < replyExample.stars ? "is-on" : undefined} />
                       ))}
                     </span>
                     <strong>{replyExample.name}</strong>
@@ -618,7 +620,7 @@ const homeStructuredData = [
                   </div>
                   <div class="owner-reply">
                     <span class="owner-reply-label">
-                      <span class="material-symbols-rounded">subdirectory_arrow_right</span>
+                      <Icon name="subdirectory_arrow_right" />
                       Antwort vom Inhaber
                     </span>
                     <span class="owner-reply-text">
@@ -647,7 +649,7 @@ const homeStructuredData = [
                               <span class="chat-word" style={`--d:${(start + 0.6 + w * 0.17).toFixed(2)}s`}>{word} </span>
                             ))}
                           </span>
-                          <span class="material-symbols-rounded chat-send">arrow_upward</span>
+                          <Icon name="arrow_upward" class="chat-send" />
                         </div>
                         <ul class="chat-answers">
                           {scene.answers.map((answer, a) => (
@@ -665,7 +667,7 @@ const homeStructuredData = [
             )}
 
             <p class="benefit-action">
-              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+              <Icon name="arrow_forward" />
               {benefit.action}
             </p>
           </article>
@@ -686,7 +688,7 @@ const homeStructuredData = [
     <section class="section future-section" id="warum" aria-labelledby="future-title">
       <div class="container-wide future-layout">
         <header class="future-intro">
-          <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">handshake</span>Warum LokalOptimal</span>
+          <span class="eyebrow"><Icon name="handshake_bold" />Warum LokalOptimal</span>
           <h2 class="h2" id="future-title">Sie kümmern sich um Ihre Kunden. Ich&nbsp;um&nbsp;Ihren Google-Eintrag.</h2>
           <p class="lead">Google nennt <strong>Relevanz</strong>, <strong>Entfernung</strong> und <strong>Bekanntheit</strong> als zentrale Faktoren für lokale Ergebnisse. Bewertungen, Beiträge und hilfreiche Antworten halten Ihren Eintrag aktuell und erleichtern Kund:innen die Entscheidung. Genau diese laufende Arbeit nehme ich Ihnen ab.</p>
           {/*
@@ -721,7 +723,7 @@ const homeStructuredData = [
                 <span><strong>Georg R.-F.</strong> Gründer von LokalOptimal</span>
               </div>
               <button class="btn btn-secondary future-cta" type="button" data-cal-open data-cta-position="warum">
-                <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
+                <Icon name="calendar_month" />
                 Erstgespräch buchen
               </button>
             </div>
@@ -743,7 +745,7 @@ const homeStructuredData = [
         </ol>
 
         <aside class="future-observation" aria-label="Persönliche Marktbeobachtung aus Wien">
-          <span class="future-observation-label"><span class="material-symbols-rounded" aria-hidden="true">location_on</span>Beobachtung aus Wien</span>
+          <span class="future-observation-label"><Icon name="location_on_bold" />Beobachtung aus Wien</span>
           <p>„Viele Profile sind eingerichtet, werden danach aber kaum aktiv gepflegt. Genau dort entsteht eine sichtbare Lücke.“</p>
         </aside>
       </div>
@@ -752,33 +754,33 @@ const homeStructuredData = [
     <section class="section case-section" id="fallbeispiel" aria-labelledby="case-title" data-reveal>
       <div class="container-wide case-layout">
         <header class="case-intro">
-          <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">stethoscope</span>Fallbeispiel · Wien 19</span>
+          <span class="eyebrow"><Icon name="stethoscope_bold" />Fallbeispiel · Wien 19</span>
           <h2 class="h2" id="case-title">Neue Ordination, neuer Google-Eintrag: seit Mai, 271x aufgerufen.</h2>
           <p class="lead">Vorher gab es keinen Eintrag. Jetzt finden Patientinnen und Patienten alles Wichtige direkt bei Google.</p>
         </header>
 
         <figure class="gbp-card case-profile" aria-labelledby="case-profile-name">
           <div class="gbp-cover" aria-hidden="true">
-            <span class="material-symbols-rounded gbp-pin">location_on</span>
+            <Icon name="location_on_fill" class="gbp-pin" />
           </div>
 
           <div class="gbp-head">
             <h3 id="case-profile-name">{caseStudy.profile.name}</h3>
             <p>{caseStudy.profile.meta}</p>
             <p class="case-profile-verified">
-              <span class="material-symbols-rounded" aria-hidden="true">verified</span>{caseStudy.profile.verified}
+              <Icon name="verified" />{caseStudy.profile.verified}
             </p>
           </div>
 
           <ul class="case-profile-actions" aria-label="Im Eintrag verknüpft">
             {caseStudy.profile.actions.map((action) => (
-              <li><span class="material-symbols-rounded" aria-hidden="true">{action.icon}</span>{action.label}</li>
+              <li><Icon name={action.icon} />{action.label}</li>
             ))}
           </ul>
 
           <ul class="case-profile-filled" aria-label="Im Eintrag ausgefüllt">
             {caseStudy.profile.filled.map((item) => (
-              <li><span class="material-symbols-rounded" aria-hidden="true">check</span>{item}</li>
+              <li><Icon name="check" />{item}</li>
             ))}
           </ul>
 
@@ -823,7 +825,7 @@ const homeStructuredData = [
           <p>Wie sieht das bei Ihrem Betrieb aus?</p>
           <a class="btn btn-secondary" href={calUrl} rel="noreferrer" data-cal-open data-cta-position="fallbeispiel">
             Kostenloses Erstgespräch buchen
-            <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+            <span class="btn-icon"><Icon name="arrow_forward" /></span>
           </a>
         </div>
       </div>
@@ -831,7 +833,7 @@ const homeStructuredData = [
 
     <section class="section pricing-section" id="preise" aria-labelledby="preise-title">
       <div class="container section-heading" data-reveal>
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">sell</span>Preise</span>
+        <span class="eyebrow"><Icon name="sell_bold" />Preise</span>
         <h2 class="h2" id="preise-title">Festpreise für <span class="text-blue">Ihren Google-Auftritt</span></h2>
         <p class="lead">Alle Preise offen und vorab. Einmal-Pakete ohne Laufzeit oder mit fester Laufzeit – die Betreuung ist monatlich kündbar.</p>
       </div>
@@ -843,7 +845,7 @@ const homeStructuredData = [
                 <span class="package-badge">{pkg.badge}</span>
                 {pkg.featured && (
                   <span class="recommended">
-                    <span class="material-symbols-rounded" aria-hidden="true">verified</span>
+                    <Icon name="verified_fill" />
                     Empfohlen
                   </span>
                 )}
@@ -872,7 +874,7 @@ const homeStructuredData = [
                 data-bc-offer={pkg.id}
                 aria-label={`${pkg.name} Paket auswählen`}
               >
-                Auswählen <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                Auswählen <span class="btn-icon"><Icon name="arrow_forward" /></span>
               </a>
             </div>
           </article>
@@ -882,9 +884,9 @@ const homeStructuredData = [
       <p class="price-note container">Alle Preise sind Endpreise. Angebote richten sich an Unternehmen (B2B).</p>
 
       <div class="container section-heading compact">
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">autorenew</span>Laufende Betreuung</span>
+        <span class="eyebrow"><Icon name="autorenew_bold" />Laufende Betreuung</span>
         <h2 class="h3">Dauerhaft betreut bleiben <span class="text-blue">– monatlich kündbar</span></h2>
-        <p class="lead">Im Anschluss an Growth oder Local Pro – oder direkt, wenn Ihr Profil schon steht: Beim Direkteinstieg prüfe ich es vorab einmalig ({quickCheck.name}, {quickCheck.price}).</p>
+        <p class="lead">Sie haben bereits ein Google-Profil? Dann können Sie direkt mit Care oder Pro Care starten. Vorab prüfe und übernehme ich Ihr Profil, dafür fallen einmalig {quickCheck.price} an ({quickCheck.name}). Im Anschluss an Growth oder Local Pro entfällt diese Gebühr.</p>
       </div>
       <div class="container-wide retainer-grid">
         {retainers.map((ret) => (
@@ -903,7 +905,7 @@ const homeStructuredData = [
                 {ret.items.map((item) => <li>{item}</li>)}
               </ul>
               <a class="btn btn-secondary" href="#bedarfs-check" data-bc-offer={ret.id} aria-label={`${ret.name} Betreuung auswählen`}>
-                Auswählen <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+                Auswählen <span class="btn-icon"><Icon name="arrow_forward" /></span>
               </a>
             </div>
           </article>
@@ -914,7 +916,7 @@ const homeStructuredData = [
 
     <section class="section addon-showcase" id="wirkung" data-reveal>
       <div class="container section-heading">
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">extension</span>Möglichkeiten für mehr Wirkung</span>
+        <span class="eyebrow"><Icon name="extension_bold" />Möglichkeiten für mehr Wirkung</span>
         <h2 class="h2">So holen Sie mehr aus <span class="text-blue">Ihrem Google-Profil</span></h2>
         <p class="lead">Diese Leistungen ergänzen Ihr Paket – einzeln buchbar oder in ausgewählten Paketen enthalten.</p>
       </div>
@@ -950,7 +952,7 @@ const homeStructuredData = [
                 hidden={index !== 0}
               >
                 <div class="tab-content-head">
-                  <span class="tab-icon material-symbols-rounded" aria-hidden="true">{tab.icon}</span>
+                  <Icon name={tab.icon} class="tab-icon" />
                   <h3>{tab.title}</h3>
                   {tab.addon && (
                     <p class="tab-price">
@@ -973,7 +975,8 @@ const homeStructuredData = [
         <div class="review-visual panel-shell addon-visual">
           <div class="panel-core addon-visual-core">
             <button class="addon-autoplay-toggle" type="button" aria-label="Automatischen Wechsel pausieren" title="Automatischen Wechsel pausieren" data-addon-autoplay hidden>
-              <span class="material-symbols-rounded" aria-hidden="true">pause</span>
+              <Icon name="pause_fill" class="icon-pause" />
+              <Icon name="play_arrow_fill" class="icon-play" />
             </button>
             {tabs.map((tab, index) => (
               <img
@@ -994,16 +997,16 @@ const homeStructuredData = [
           {addons.map(({ id, name, sub, price, period, tooltip, icon }) => (
             <details class="addon-price panel-shell">
               <summary class="panel-core">
-                <span class="material-symbols-rounded addon-icon" aria-hidden="true">{icon ?? "auto_awesome"}</span>
+                <Icon name={icon ?? "auto_awesome"} class="addon-icon" />
                 <div><strong>{name}</strong>{sub && <small>{sub}</small>}</div>
                 <b class="addon-price-value"><span>{price}</span><small>{period}</small></b>
-                <span class="material-symbols-rounded addon-toggle" aria-hidden="true">expand_more</span>
+                <Icon name="expand_more" class="addon-toggle" />
               </summary>
               <div class="addon-details">
                 <p>{tooltip}</p>
                 <a class="addon-cta" href="#bedarfs-check" data-bc-offer={id} aria-label={`${name} zur Anfrage hinzufügen`}>
                   <span>Zur Anfrage hinzufügen</span>
-                  <span class="material-symbols-rounded" aria-hidden="true">add</span>
+                  <Icon name="add" />
                 </a>
               </div>
             </details>
@@ -1014,23 +1017,23 @@ const homeStructuredData = [
       <div class="container geo-check panel-shell">
         <div class="geo-check-core panel-core">
           <div class="geo-check-intro">
-            <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>KI-Sichtbarkeit · Neu</span>
+            <span class="eyebrow"><Icon name="auto_awesome_bold" />KI-Sichtbarkeit · Neu</span>
             <div class="geo-check-headline">
               <h3 class="h3">Website GEO-Check</h3>
               <b class="addon-price-value"><span>€197</span><small>einmalig</small></b>
             </div>
             <p>Für Menschen sieht Ihre Website vielleicht gut aus. Aber können ChatGPT &amp; Co. sie lesen und richtig beschreiben? <br>Ich prüfe, ob KI-Suchmaschinen wie ChatGPT, Perplexity und Google AI Overviews Ihr Unternehmen korrekt erfassen und zitieren können.</p>
             <a class="btn btn-secondary" href="#bedarfs-check" data-bc-offer="geo-check" aria-label="Website GEO-Check auswählen">
-              Auswählen <span class="btn-icon"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></span>
+              Auswählen <span class="btn-icon"><Icon name="arrow_forward" /></span>
             </a>
           </div>
           <div class="geo-check-list">
             <span class="geo-check-list-label">Was ich prüfe</span>
             <ul>
-              <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Zugänglichkeit für KI-Crawler</li>
-              <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Struktur Ihrer Kerninhalte</li>
-              <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Schema-Markup-Status</li>
-              <li><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>FAQ-Abdeckung</li>
+              <li><Icon name="check_circle" />Zugänglichkeit für KI-Crawler</li>
+              <li><Icon name="check_circle" />Struktur Ihrer Kerninhalte</li>
+              <li><Icon name="check_circle" />Schema-Markup-Status</li>
+              <li><Icon name="check_circle" />FAQ-Abdeckung</li>
             </ul>
           </div>
         </div>
@@ -1039,7 +1042,7 @@ const homeStructuredData = [
 
     <section class="section finder-section" id="paket-finder" aria-labelledby="paket-finder-title">
       <div class="container section-heading" data-reveal>
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">tune</span>Paket-Finder · 3 Fragen</span>
+        <span class="eyebrow"><Icon name="tune_bold" />Paket-Finder · 3 Fragen</span>
         <h2 class="h2" id="paket-finder-title">Welches Paket <span class="text-blue">passt zu Ihnen?</span></h2>
         <p class="lead">Beantworten Sie kurz, wo Sie stehen. Daraus entsteht Ihre Anfrage mit den passenden Leistungen – unverbindlich und ohne Verkaufsdruck.</p>
       </div>
@@ -1052,7 +1055,7 @@ const homeStructuredData = [
 
     <section class="section faq-section" id="faq" data-reveal>
       <div class="container section-heading">
-        <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">help</span>Häufige Fragen</span>
+        <span class="eyebrow"><Icon name="help_bold" />Häufige Fragen</span>
         <h2 class="h2">Google Business Profil: Kurz beantwortet</h2>
         <p class="lead">Die wichtigsten Punkte vor einem kostenlosen GBP-Check.</p>
       </div>
@@ -1062,7 +1065,7 @@ const homeStructuredData = [
           <details class="faq-item" open={index === 0}>
             <summary>
               <span>{faq.question}</span>
-              <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+              <Icon name="expand_more" />
             </summary>
             <p>{faq.answer}</p>
           </details>
@@ -1073,7 +1076,7 @@ const homeStructuredData = [
     <section class="section contact-section" id="kontakt">
       <div class="container contact-grid" data-reveal>
         <div>
-          <span class="eyebrow"><span class="material-symbols-rounded" aria-hidden="true">forum</span>Kontakt</span>
+          <span class="eyebrow"><Icon name="forum_bold" />Kontakt</span>
           <h2 class="h2">In 30 Minuten wissen Sie, was Ihrem Google-Eintrag fehlt.</h2>
           <p class="lead">Im kostenlosen Erstgespräch sehe ich mir Ihren Eintrag mit Ihnen an. Sie erfahren, was fehlt und was es kostet, das zu ändern. Unverbindlich, ohne Verkaufsdruck.</p>
           <div class="contact-actions">
@@ -1103,7 +1106,7 @@ const homeStructuredData = [
         </div>
         <div class="contact-card">
           <div class="contact-card-head">
-            <span class="contact-card-icon material-symbols-rounded" aria-hidden="true">edit_note</span>
+            <Icon name="edit_note" class="contact-card-icon" />
             <div>
               <h3>Lieber schreiben?</h3>
               <p>Ich antworte innerhalb von 24 Stunden.</p>
@@ -1111,7 +1114,7 @@ const homeStructuredData = [
           </div>
           <ContactForm client:visible />
           <p class="contact-card-mail">
-            <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+            <Icon name="mail" />
             Oder direkt per E-Mail an <a href="mailto:kontakt@lokaloptimal.at">kontakt@lokaloptimal.at</a>
           </p>
         </div>
@@ -1189,13 +1192,12 @@ const homeStructuredData = [
       };
 
       const burst = (x: number, y: number) => {
-        if (reducedMotion.matches) return;
+        const starIcon = root.querySelector<HTMLElement>(".rate-fill");
+        if (reducedMotion.matches || !starIcon) return;
         const host = root.getBoundingClientRect();
         for (let i = 0; i < 6; i++) {
-          const spark = document.createElement("span");
+          const spark = starIcon.cloneNode(true) as HTMLElement;
           spark.className = "material-symbols-rounded rate-spark";
-          spark.textContent = "star";
-          spark.setAttribute("aria-hidden", "true");
           spark.style.left = `${x - host.left}px`;
           spark.style.top = `${y - host.top}px`;
           root.appendChild(spark);
@@ -1283,7 +1285,6 @@ const homeStructuredData = [
       const images = Array.from(addonGrid?.querySelectorAll<HTMLImageElement>(".addon-visual img") ?? []);
       const progressFill = tabsRoot.querySelector<HTMLElement>(".tab-progress-fill");
       const autoplayToggle = addonGrid?.querySelector<HTMLButtonElement>("[data-addon-autoplay]");
-      const autoplayToggleIcon = autoplayToggle?.querySelector<HTMLElement>(".material-symbols-rounded");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       let currentIndex = 0;
@@ -1298,7 +1299,7 @@ const homeStructuredData = [
         const label = pauseState.user ? "Automatischen Wechsel starten" : "Automatischen Wechsel pausieren";
         autoplayToggle.setAttribute("aria-label", label);
         autoplayToggle.title = label;
-        if (autoplayToggleIcon) autoplayToggleIcon.textContent = pauseState.user ? "play_arrow" : "pause";
+        autoplayToggle.classList.toggle("is-stopped", pauseState.user);
       };
 
       const syncPaused = () => {

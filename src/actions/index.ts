@@ -361,6 +361,7 @@ export const server = {
       auditId: z.number().int().positive().nullable().optional(),
       offerId: z.string().nullable().optional(),
       addonIds: z.array(z.string()).default([]),
+      followsPackage: z.boolean().default(false),
       goal: z.string().trim().min(1).max(1600),
       nextSteps: z.string().max(1600).optional(),
       recipientName: z.string().max(180).optional(),
@@ -372,7 +373,7 @@ export const server = {
       const { supabase, user } = await authenticated(context);
       let items;
       try {
-        items = buildOfferItems(input.offerId || null, input.addonIds);
+        items = buildOfferItems(input.offerId || null, input.addonIds, input.followsPackage);
       } catch (error) {
         fail(error instanceof Error ? error.message : "Die Leistungsauswahl ist ungültig.");
       }
@@ -423,6 +424,7 @@ export const server = {
       id: z.number().int().positive(),
       offerId: z.string().nullable().optional(),
       addonIds: z.array(z.string()).default([]),
+      followsPackage: z.boolean().default(false),
       goal: z.string().trim().min(1).max(1600),
       nextSteps: z.string().max(1600).optional(),
       recipientName: z.string().max(180).optional(),
@@ -436,7 +438,7 @@ export const server = {
 
       let items;
       try {
-        items = buildOfferItems(input.offerId || null, input.addonIds);
+        items = buildOfferItems(input.offerId || null, input.addonIds, input.followsPackage);
       } catch (error) {
         fail(error instanceof Error ? error.message : "Die Leistungsauswahl ist ungültig.");
       }

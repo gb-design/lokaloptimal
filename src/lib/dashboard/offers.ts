@@ -47,13 +47,17 @@ function snapshotAddon(entry: Addon, sortOrder: number): OfferItemSnapshot {
   };
 }
 
-export function buildOfferItems(offerId: string | null, addonIds: string[]): OfferItemSnapshot[] {
+/**
+ * `followsPackage`: Der Kunde kommt aus Growth oder Local Pro. Dann entfällt bei
+ * Care und Pro Care die einmalige Gebühr für Profil-Check & Übernahme.
+ */
+export function buildOfferItems(offerId: string | null, addonIds: string[], followsPackage = false): OfferItemSnapshot[] {
   const items: OfferItemSnapshot[] = [];
   const offer = offerId ? findOffer(offerId) : undefined;
 
   if (offer) {
     items.push(snapshotOffer(offer, items.length));
-    if (offer.interval === "monatlich") {
+    if (offer.interval === "monatlich" && !followsPackage) {
       items.push(snapshotAddon(quickCheck, items.length));
     }
   }
@@ -73,13 +77,13 @@ export function buildOfferItems(offerId: string | null, addonIds: string[]): Off
  * um die Bearbeiten-Maske vorzubefüllen.
  *
  * Wichtig: `buildOfferItems` ergänzt bei monatlichen Paketen automatisch den
- * Quick-Check und lässt bereits im Paket enthaltene Ergänzungen weg. Diese
+ * Profil-Check (außer bei `followsPackage`) und lässt bereits im Paket enthaltene Ergänzungen weg. Diese
  * impliziten Positionen dürfen hier NICHT als eigenständig gewählte Add-ons
  * zurückkommen — sonst wüchse die Auswahl bei jedem Speichern.
  */
 export function selectionFromItems(
   items: Array<{ catalog_item_id: string }>,
-): { offerId: string | null; addonIds: string[] } {
+): { offerId: string | null; addonIds: string[]; followsPackage: boolean } {
   const ids = items.map((item) => item.catalog_item_id);
   const offerId = ids.find((id) => Boolean(findOffer(id))) || null;
   const offer = offerId ? findOffer(offerId) : undefined;
@@ -93,7 +97,10 @@ export function selectionFromItems(
     return true;
   });
 
-  return { offerId, addonIds: [...new Set(addonIds)] };
+  // Monatliches Paket ohne Profil-Check: Der Kunde kam aus Growth oder Local Pro.
+  const followsPackage = offer?.interval === "monatlich" && !ids.includes(quickCheck.id);
+
+  return { offerId, addonIds: [...new Set(addonIds)], followsPackage };
 }
 
 export function calculateOfferTotals(items: OfferItemSnapshot[]) {

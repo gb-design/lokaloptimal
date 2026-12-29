@@ -1,3 +1,5 @@
+import type { IconName } from "../lib/icon-paths";
+
 export type Interval = "einmalig" | "monatlich" | "laufzeit";
 
 export type Addon = {
@@ -9,7 +11,7 @@ export type Addon = {
   period: string;
   interval: Interval;
   tooltip: string;
-  icon?: string;
+  icon?: IconName;
 };
 
 export type Offer = {
@@ -42,7 +44,7 @@ export const packages: Offer[] = [
     priceValue: 347,
     period: "einmalig",
     interval: "einmalig",
-    text: "Der Einstieg: ein sauberes, vollständiges Profil-Setup.",
+    text: "Für Betriebe, die noch kein Google-Profil haben oder es kaum pflegen.",
     items: ["GBP Audit & Analyse", "Vollständiges Profil-Setup", "Kategorien, Texte, Öffnungszeiten"],
     includedAddonIds: [],
   },
@@ -55,7 +57,7 @@ export const packages: Offer[] = [
     priceValue: 697,
     period: "einmalig",
     interval: "einmalig",
-    text: "Das komplette Setup, inklusive Blick auf die Mitbewerber.",
+    text: "Für Betriebe, die sich von Anfang an von der Konkurrenz abheben wollen.",
     items: ["Alles aus Starter", "Foto-Briefing Dokument", "1x Google Post", "Konkurrenzanalyse (3 Mitbewerber)"],
     includedAddonIds: ["foto-briefing", "konkurrenzanalyse"],
   },
@@ -69,8 +71,8 @@ export const packages: Offer[] = [
     period: "3 Monate Laufzeit",
     interval: "laufzeit",
     termMonths: 3,
-    text: "Aktives Management: regelmäßige Beiträge, Bewertungsantworten und monatlicher Bericht.",
-    items: ["Alles aus Essential", "3 Monate aktives Management", "4x Google Posts / Monat", "Review-Monitoring & Antworten (bis 15 / Monat)", "Monatliches PDF-Reporting"],
+    text: "Für Betriebe, die mehr Anfragen wollen, aber keine Zeit für die Pflege haben.",
+    items: ["Alles aus Essential", "4x Google Posts / Monat", "Antworten auf Bewertungen (bis 15 / Monat)", "Monatliches PDF-Reporting"],
     featured: true,
     includedAddonIds: ["foto-briefing", "konkurrenzanalyse", "review-response"],
   },
@@ -84,8 +86,8 @@ export const packages: Offer[] = [
     period: "6 Monate Laufzeit",
     interval: "laufzeit",
     termMonths: 6,
-    text: "Wie Growth, aber über 6 Monate, mit mehr Beiträgen, FAQ-Management und monatlichem Strategie-Call.",
-    items: ["Alles aus Growth", "6 Monate aktives Management", "8x Google Posts / Monat", "Review- & FAQ-Management (bis 15 Bewertungen & 10 Fragen / Monat)", "Strategie-Call pro Monat"],
+    text: "Für Betriebe, die länger dranbleiben und sich regelmäßig persönlich abstimmen wollen.",
+    items: ["Alles aus Growth", "8x Google Posts / Monat", "Antworten auf Bewertungen (bis 20 / Monat)", "Antworten auf häufige Kundenfragen (bis 10 / Monat)", "Strategie-Call pro Monat"],
     includedAddonIds: ["foto-briefing", "konkurrenzanalyse", "review-response", "qa-management"],
   },
 ];
@@ -100,8 +102,8 @@ export const retainers: Offer[] = [
     priceValue: 399,
     period: "/ Monat",
     interval: "monatlich",
-    text: "Hält Ihr Profil dauerhaft aktiv und gepflegt – monatlich kündbar. Direkter Einstieg inkl. einmaligem Profil Quick-Check.",
-    items: ["4x Google Posts / Monat", "Review-Monitoring", "Monatliches Reporting"],
+    text: "Für Betriebe, deren Profil schon steht und aktuell bleiben soll. Ohne Growth oder Local Pro davor zahlen Sie zum Start einmal €147 für Profil-Check & Übernahme.",
+    items: ["4x Google Posts / Monat", "Neue Bewertungen im Blick", "Monatliches Reporting"],
     includedAddonIds: [],
   },
   {
@@ -113,8 +115,8 @@ export const retainers: Offer[] = [
     priceValue: 499,
     period: "/ Monat",
     interval: "monatlich",
-    text: "Wie Care, mit doppelt so vielen Beiträgen und FAQ-Management. Direkter Einstieg inkl. Profil Quick-Check.",
-    items: ["8x Google Posts / Monat", "Review- & FAQ-Management", "Strategie-Call pro Quartal"],
+    text: "Für Betriebe, die auch Bewertungen und Kundenfragen abgeben wollen. Ohne Growth oder Local Pro davor zahlen Sie zum Start einmal €147 für Profil-Check & Übernahme.",
+    items: ["8x Google Posts / Monat", "Antworten auf Bewertungen & häufige Kundenfragen", "Strategie-Call pro Quartal"],
     includedAddonIds: ["review-response", "qa-management"],
   },
 ];
@@ -212,7 +214,7 @@ export const geoCheck: Addon = {
 
 export const quickCheck: Addon = {
   id: "quick-check",
-  name: "Profil Quick-Check & Übernahme",
+  name: "Profil-Check & Übernahme",
   sub: "Pflicht beim Direkteinstieg",
   price: "€147",
   priceValue: 147,

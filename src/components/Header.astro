@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import logo from "../../assets/lo_logo.svg";
 
 const calUrl = import.meta.env.PUBLIC_CAL_URL || "https://cal.com/DEIN-USERNAME/gbp-audit";
@@ -30,7 +31,7 @@ const getNavHref = (href: string) => (isHomePage ? href : `/${href}`);
     </div>
 
     <button class="btn btn-secondary nav-cta" type="button" data-cal-open data-cta-position="header">
-      <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
+      <Icon name="calendar_month" />
       Erstgespräch buchen
     </button>
 
@@ -54,7 +55,7 @@ const getNavHref = (href: string) => (isHomePage ? href : `/${href}`);
         <h2 id="cal-modal-title">Kostenloses Erstgespräch buchen</h2>
       </div>
       <button class="cal-close" type="button" aria-label="Modal schließen" data-cal-close>
-        <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        <Icon name="close" />
       </button>
     </div>
     <iframe

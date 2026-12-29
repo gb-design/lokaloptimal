@@ -68,7 +68,11 @@ The repo lives on an external volume that produces macOS `._*` AppleDouble files
 - Light mode only, with brand blue `#4466f6` and logo cream `#fcf6e8`. No glassmorphism, glows, dark neon or purple-blue gradients.
 - Landing page: factual, trustworthy, mobile-first, with prices shown openly and one CTA focus (booking the first call).
 - Dashboard: "today first" (due and overdue work dominates), only real data in charts (each with a label and a text alternative), nothing hidden on mobile, and full `prefers-reduced-motion` support.
-- **Privacy:** no trackers, external fonts or icon CDNs in the dashboard. Fonts are self-hosted via `@fontsource-variable/onest`, and icons come from `@phosphor-icons/react` or the local `icons.tsx`/`DashboardIcon.tsx`.
+- **Privacy:** no trackers, external fonts or icon CDNs in the dashboard. Fonts are self-hosted via `@fontsource-variable/onest`, and icons are inline SVG (see below).
+- **No icon fonts:** never ship Material Icons/Symbols or any other font-based icons, because the icon name shows as text until the font loads. Whenever font-based icons are used or come in with new code, replace them with lean inline SVG (`viewBox` + `path`, `fill: currentColor`, no editor metadata).
+  - Public site: `<Icon name="…" />` (`src/components/Icon.astro`) in Astro pages, `MaterialIcon` (`src/components/icons.tsx`) in React islands. Add only the icons the islands need to the list in `icons.tsx`, since it ships in the browser bundle.
+  - New Material icon: add its name to `scripts/generate-icons.py` and run it. It generates `src/lib/icon-paths.ts`; don't edit that file by hand.
+  - Dashboard: `DashboardIcon.tsx` (Phosphor, already SVG).
 - Styling is Tailwind 4 plus a custom CSS token system in `src/styles/global.css` (public) and `src/styles/dashboard.css` (dashboard).
 
 ## Environment

@@ -7,6 +7,7 @@ import {
   addons,
   geoCheck,
   packages,
+  quickCheck,
   retainers,
 } from "../../data/pricing";
 import { buildOfferItems, calculateOfferTotals, selectionFromItems } from "../../lib/dashboard/offers";
@@ -37,6 +38,7 @@ const allAddons = [...addons, geoCheck];
 export type OfferFormValues = {
   offerId: string;
   addonIds: string[];
+  followsPackage: boolean;
   recipientName: string;
   recipientCompany: string;
   recipientAddress: string;
@@ -70,17 +72,18 @@ function OfferForm({
 }) {
   const [offerId, setOfferId] = useState(initial.offerId);
   const [addonIds, setAddonIds] = useState(initial.addonIds);
+  const [followsPackage, setFollowsPackage] = useState(initial.followsPackage);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [validUntil, setValidUntil] = useState(initial.validUntil);
 
   const items = useMemo(() => {
     try {
-      return buildOfferItems(offerId || null, addonIds);
+      return buildOfferItems(offerId || null, addonIds, followsPackage);
     } catch {
       return [];
     }
-  }, [offerId, addonIds]);
+  }, [offerId, addonIds, followsPackage]);
   const totals = calculateOfferTotals(items);
   const selectedBase = baseOffers.find((entry) => entry.id === offerId);
   const availableAddons = allAddons.filter((entry) => !selectedBase?.includedAddonIds.includes(entry.id));
@@ -96,6 +99,7 @@ function OfferForm({
     const message = await onSubmit({
       offerId: offerId || null,
       addonIds,
+      followsPackage: selectedBase?.interval === "monatlich" && followsPackage,
       goal: data.goal,
       nextSteps: data.nextSteps,
       recipientName: data.recipientName,
@@ -150,6 +154,16 @@ function OfferForm({
                 </Radio>
               ))}
             </RadioGroup>
+            {selectedBase?.interval === "monatlich" && (
+              <div className="dash-choice-list" style={{ marginTop: "1rem" }}>
+                <DashboardCheckbox isSelected={followsPackage} onChange={() => setFollowsPackage((current) => !current)}>
+                  <span className="dash-choice-copy">
+                    <strong>Kunde kommt aus Growth oder Local Pro</strong>
+                    <small>Die einmalige Gebühr für {quickCheck.name} ({quickCheck.price}) entfällt.</small>
+                  </span>
+                </DashboardCheckbox>
+              </div>
+            )}
           </section>
 
           <section className="dash-panel">
@@ -281,6 +295,7 @@ export function OfferCreateForm({
   const initial: OfferFormValues = {
     offerId: baseOffers.find((entry) => recommendedIds.includes(entry.id))?.id || "",
     addonIds: allAddons.filter((entry) => recommendedIds.includes(entry.id)).map((entry) => entry.id),
+    followsPackage: false,
     recipientName: lead.contact_name || "",
     recipientCompany: lead.company_name,
     recipientAddress: lead.location || "",
@@ -330,6 +345,7 @@ export function OfferEditForm({
   const initial: OfferFormValues = {
     offerId: selection.offerId || "",
     addonIds: selection.addonIds,
+    followsPackage: selection.followsPackage,
     recipientName: offer.recipient_name || "",
     recipientCompany: offer.recipient_company,
     recipientAddress: offer.recipient_address || "",

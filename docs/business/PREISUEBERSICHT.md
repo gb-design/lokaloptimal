@@ -32,14 +32,15 @@ Alle Preise sind **netto, zzgl. 20 % USt.** Die Angebote richten sich nur an Unt
 - Alles aus Essential
 - 3 Monate aktives Management
 - 4x Google Posts pro Monat
-- Review-Monitoring & Antworten, bis 15 pro Monat *(entspricht Review-Response Service, €127/Monat)*
+- Antworten auf Bewertungen, bis 15 pro Monat *(entspricht Review-Response Service, €127/Monat)*
 - Monatliches PDF-Reporting
 
 **Local Pro, €3.497 für 6 Monate.** Die Komplettlösung.
 - Alles aus Growth
 - 6 Monate aktives Management
 - 8x Google Posts pro Monat
-- Review- & FAQ-Management, bis 15 Bewertungen und 10 Fragen pro Monat *(entspricht FAQ-Management, €79/Monat)*
+- Antworten auf Bewertungen, bis 20 pro Monat
+- Antworten auf häufige Kundenfragen, bis 10 pro Monat *(entspricht FAQ-Management, €79/Monat)*
 - Strategie-Call jeden Monat
 
 ### Im Paket enthaltene Add-ons
@@ -64,12 +65,12 @@ Diese Add-ons sind im jeweiligen Paket schon enthalten. Werden sie zusätzlich g
 
 **Care**
 - 4x Google Posts pro Monat
-- Review-Monitoring
+- Neue Bewertungen im Blick (nur beobachten, keine Antworten)
 - Monatliches Reporting
 
 **Pro Care**
 - 8x Google Posts pro Monat
-- Review- & FAQ-Management *(enthält Review-Response und FAQ-Management, Einzelwert €206/Monat)*
+- Antworten auf Bewertungen & häufige Kundenfragen *(enthält Review-Response und FAQ-Management, Einzelwert €206/Monat)*
 - Strategie-Call pro Quartal
 
 ### Pflichtposition beim Direkteinstieg
@@ -78,7 +79,7 @@ Wer direkt mit Care oder Pro Care startet, ohne vorher ein Paket zu buchen, zahl
 
 | Leistung | Preis netto | Brutto |
 |---|---:|---:|
-| **Profil Quick-Check & Übernahme** | €147 einmalig | €176,40 |
+| **Profil-Check & Übernahme** | €147 einmalig | €176,40 |
 
 Daraus ergibt sich im ersten Monat:
 
@@ -127,11 +128,11 @@ Den **Website GEO-Check** gibt es nur als Einzelleistung im Bedarfs-Check, nicht
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
 | Preis netto | €347 | €697 | €1.397 | €3.497 | €399/Mo | €499/Mo |
 | Laufzeit | einmalig | einmalig | 3 Mo | 6 Mo | monatl. kündbar | monatl. kündbar |
-| GBP Audit & Setup | ✓ | ✓ | ✓ | ✓ | Quick-Check (€147) | Quick-Check (€147) |
+| GBP Audit & Setup | ✓ | ✓ | ✓ | ✓ | Profil-Check (€147) | Profil-Check (€147) |
 | Foto-Briefing | – | ✓ | ✓ | ✓ | – | – |
 | Konkurrenzanalyse | – | ✓ | ✓ | ✓ | – | – |
 | Google Posts | – | 1x gesamt | 4x / Mo | 8x / Mo | 4x / Mo | 8x / Mo |
-| Review-Antworten | – | – | bis 15 / Mo | bis 15 / Mo | nur Monitoring | ✓ |
+| Review-Antworten | – | – | bis 15 / Mo | bis 20 / Mo | nur Monitoring | ✓ |
 | FAQ-Management | – | – | – | bis 10 / Mo | – | ✓ |
 | Reporting | – | – | monatl. PDF | monatl. PDF | monatlich | – * |
 | Strategie-Call | – | – | – | monatlich | – | pro Quartal |

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, MaterialIcon } from "./icons";
+import { ArrowRight, MaterialIcon, type IslandIconName } from "./icons";
 import {
   addons,
   findAddon,
@@ -18,7 +18,7 @@ type Path = "setup" | "growth" | "care" | "single";
 type Step = 1 | 2 | 3 | 4;
 type Status = "idle" | "sending" | "success" | "error";
 
-const pathOptions: { id: Path; icon: string; title: string; text: string }[] = [
+const pathOptions: { id: Path; icon: IslandIconName; title: string; text: string }[] = [
   { id: "setup", icon: "rocket_launch", title: "Noch kein Profil – oder kaum gepflegt", text: "Ich möchte ein sauberes, vollständiges Profil-Setup." },
   { id: "growth", icon: "trending_up", title: "Profil vorhanden – ich will mehr Sichtbarkeit", text: "Ich möchte aktives Management für mehr Anfragen." },
   { id: "care", icon: "autorenew", title: "Profil läuft gut – ich möchte laufende Betreuung", text: "Ich möchte, dass mein Profil dauerhaft gepflegt bleibt." },
@@ -44,6 +44,7 @@ export default function BedarfsCheck() {
   const [path, setPath] = useState<Path | null>(null);
   const [offerId, setOfferId] = useState<string | null>(null);
   const [addonIds, setAddonIds] = useState<string[]>([]);
+  const [followsPackage, setFollowsPackage] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [privacyConsent, setPrivacyConsent] = useState(false);
@@ -57,6 +58,7 @@ export default function BedarfsCheck() {
         setPath(pathForOffer(raw));
         setOfferId(raw);
         setAddonIds([]);
+        setFollowsPackage(false);
         setStep(3);
       } else if (singleServices.some((service) => service.id === raw)) {
         setPath("single");
@@ -99,7 +101,7 @@ export default function BedarfsCheck() {
     const items: { name: string; price: string; sub?: string; note?: string }[] = [];
     if (offer) {
       items.push({ name: offer.name, price: `${offer.price} ${offer.period}`, sub: offer.scope });
-      if (offer.interval === "monatlich") {
+      if (offer.interval === "monatlich" && !followsPackage) {
         items.push({ name: quickCheck.name, price: `${quickCheck.price} einmalig`, sub: "Zusatzleistung · Pflicht beim Direkteinstieg", note: "Pflicht beim Direkteinstieg" });
       }
     }
@@ -107,7 +109,7 @@ export default function BedarfsCheck() {
       items.push({ name: addon.name, price: addon.priceValue ? `${addon.price} ${addon.period}` : "auf Anfrage", sub: offer ? "Zusatzleistung" : undefined });
     });
     return items;
-  }, [offer, selectedAddons]);
+  }, [offer, selectedAddons, followsPackage]);
 
   const totals = useMemo(() => {
     let once = 0;
@@ -115,7 +117,7 @@ export default function BedarfsCheck() {
     if (offer) {
       if (offer.interval === "monatlich") {
         monthly += offer.priceValue;
-        once += quickCheck.priceValue;
+        if (!followsPackage) once += quickCheck.priceValue;
       } else {
         once += offer.priceValue;
       }
@@ -125,7 +127,7 @@ export default function BedarfsCheck() {
       else once += addon.priceValue;
     });
     return { once, monthly };
-  }, [offer, selectedAddons]);
+  }, [offer, selectedAddons, followsPackage]);
 
   const hasSelection = Boolean(offer) || selectedAddons.length > 0;
   function toggleAddon(id: string) {
@@ -142,6 +144,7 @@ export default function BedarfsCheck() {
   function chooseOffer(id: string) {
     setOfferId(id);
     setAddonIds([]);
+    setFollowsPackage(false);
     setStep(3);
   }
 
@@ -155,6 +158,7 @@ export default function BedarfsCheck() {
     setPath(null);
     setOfferId(null);
     setAddonIds([]);
+    setFollowsPackage(false);
     setStatus("idle");
     setMessage("");
     setPrivacyConsent(false);
@@ -177,7 +181,7 @@ export default function BedarfsCheck() {
         body: JSON.stringify({
           ...data,
           topic: offer ? offer.name : "Einzelleistung",
-          selection: { path, offerId, addonIds },
+          selection: { path, offerId, addonIds, followsPackage },
         }),
         signal: controller.signal,
       });
@@ -270,7 +274,7 @@ export default function BedarfsCheck() {
           {path === "care" && (
             <p className="bc-hint">
               <MaterialIcon name="info" size={16} />
-              Beim Direkteinstieg prüfe ich Ihr Profil vorab einmalig ({quickCheck.name}, {quickCheck.price}) – so starten wir ohne Überraschungen.
+              Beim Direkteinstieg prüfe und übernehme ich vorab Ihr bestehendes Profil. Dafür fallen einmalig {quickCheck.price} an ({quickCheck.name}).
             </p>
           )}
           <button type="button" className="bc-back" onClick={() => setStep(1)}>Zurück</button>
@@ -326,10 +330,25 @@ export default function BedarfsCheck() {
               {offer.interval === "monatlich" && (
                 <p className="bc-hint">
                   <MaterialIcon name="info" size={16} />
-                  Monatlich kündbar. Beim Direkteinstieg einmalig {quickCheck.price} für den {quickCheck.name}.
+                  Monatlich kündbar.
                 </p>
               )}
             </div>
+          )}
+
+          {offer?.interval === "monatlich" && (
+            <>
+              <p className="bc-subhead">Waren Sie schon Kunde?</p>
+              <div className="bc-addon-list">
+                <label className={`bc-addon ${followsPackage ? "checked" : ""}`}>
+                  <input type="checkbox" checked={followsPackage} onChange={(event) => setFollowsPackage(event.target.checked)} />
+                  <span className="bc-addon-name">
+                    <strong>Ich komme aus Growth oder Local Pro</strong>
+                    <small>{quickCheck.name} ({quickCheck.price}) entfällt.</small>
+                  </span>
+                </label>
+              </div>
+            </>
           )}
 
           {offer && availableAddons.length > 0 && (

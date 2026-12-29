@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, MaterialIcon, Message, Shield, Star } from "./icons";
+import { ArrowRight, MaterialIcon, islandIconPaths, type IslandIconName } from "./icons";
 import {
   SCORE_BAND_THRESHOLDS,
   scorePlaceSignals,
@@ -31,9 +31,7 @@ type Details = {
 type CategoryDefinition = {
   key: PlaceScoreRowKey;
   label: string;
-  icon: typeof Shield;
-  /** Name desselben Icons in der Icon-Schrift, für das Bild zum Herunterladen. */
-  glyph: string;
+  icon: IslandIconName;
   hints: Record<SignalLevel, string>;
 };
 type ScoredCategory = CategoryDefinition & {
@@ -63,8 +61,7 @@ const categories: CategoryDefinition[] = [
   {
     key: "kontakt",
     label: "Kontakt & Erreichbarkeit",
-    icon: Shield,
-    glyph: "verified_user",
+    icon: "verified_user_bold",
     hints: {
       3: "Telefon, Website und Öffnungszeiten sind hinterlegt. Interessenten können ohne Umweg anrufen, buchen oder vorbeikommen.",
       2: "Eine der drei Grundangaben fehlt: Telefon, Website oder Öffnungszeiten. Diese Lücke kann Suchende abschrecken.",
@@ -75,8 +72,7 @@ const categories: CategoryDefinition[] = [
   {
     key: "bewertungen_menge",
     label: "Bewertungen: Menge",
-    icon: Star,
-    glyph: "star",
+    icon: "star_bold",
     hints: {
       3: "Sie haben schon eine gute Anzahl an Bewertungen. Wichtig ist jetzt, dass regelmäßig neue dazukommen.",
       2: "Eine solide Basis. Ab etwa 40 Bewertungen wirkt das Profil deutlich belastbarer.",
@@ -87,8 +83,7 @@ const categories: CategoryDefinition[] = [
   {
     key: "bewertungen_qualitaet",
     label: "Bewertungen: Qualität",
-    icon: Message,
-    glyph: "forum",
+    icon: "forum_bold",
     hints: {
       3: "Ein sehr guter Schnitt. Antworten auf Bewertungen halten dieses Niveau und zeigen, dass jemand zuhört.",
       2: "Ein ordentlicher Schnitt mit Luft nach oben. Gezielt zufriedene Kunden um eine Bewertung zu bitten kann ihn heben.",
@@ -99,8 +94,7 @@ const categories: CategoryDefinition[] = [
   {
     key: "fotos",
     label: "Fotos",
-    icon: Check,
-    glyph: "check_circle",
+    icon: "check_circle_bold",
     hints: {
       3: "Die Galerie ist gut gefüllt. Aktuelle, echte Bilder geben Suchenden einen guten ersten Eindruck.",
       2: "Ein paar Bilder sind da. Mehr Aufnahmen von Räumen, Team und Arbeit machen den Unterschied zwischen anschauen und anrufen.",
@@ -334,7 +328,7 @@ export default function GBPAuditWidget() {
         headline: currentZone.headline(name || "Ihr Google-Eintrag"),
         intro: RESULT_INTRO,
         rows: scoredCategories.map((category) => ({
-          glyph: category.glyph,
+          iconPath: islandIconPaths[category.icon],
           label: category.label,
           status: category.statusLabel,
           tone: category.status,
@@ -393,7 +387,7 @@ export default function GBPAuditWidget() {
       ) : phase === "notfound" ? (
         <div className="limit-state notice-state" role="status" aria-live="polite">
           <div className="limit-icon notice-icon" aria-hidden="true">
-            <Shield size={22} />
+            <MaterialIcon name="verified_user" size={22} />
           </div>
           <div>
             <p className="result-label">Eintrag nicht abrufbar</p>
@@ -494,7 +488,6 @@ export default function GBPAuditWidget() {
 
           <div className="category-list">
             {scoredCategories.map((category) => {
-              const Icon = category.icon;
               const isOpen = activeCategory === category.key;
               return (
                 <div className={`category-item ${isOpen ? "open" : ""}`} key={category.key}>
@@ -504,7 +497,7 @@ export default function GBPAuditWidget() {
                     aria-expanded={isOpen}
                     onClick={() => setOpenCategory(isOpen ? null : category.key)}
                   >
-                    <Icon size={18} />
+                    <MaterialIcon name={category.icon} size={18} />
                     <span>{category.label}</span>
                     <small className={`status-pill ${category.status}`}>
                       <span className="status-dot" aria-hidden="true" />

@@ -55,6 +55,8 @@ function buildSelection(raw: unknown): SelectionResult {
   const offerId = typeof selection.offerId === "string" ? selection.offerId : null;
   const addonIdsRaw = Array.isArray(selection.addonIds) ? selection.addonIds : [];
 
+  const followsPackage = selection.followsPackage === true;
+
   if (path && !VALID_PATHS.has(path)) return { error: "Ungültige Auswahl." };
   if (addonIdsRaw.length > MAX_SELECTION_ADDONS) return { error: "Ungültige Auswahl." };
 
@@ -77,9 +79,13 @@ function buildSelection(raw: unknown): SelectionResult {
   if (offer) {
     lines.push(`- ${offer.name}: ${offer.price} ${offer.period}`);
     if (offer.interval === "monatlich") {
-      lines.push(`- ${quickCheck.name}: ${quickCheck.price} einmalig (Pflicht beim Direkteinstieg)`);
       monthly += offer.priceValue;
-      once += quickCheck.priceValue;
+      if (followsPackage) {
+        lines.push(`- Kommt laut eigener Angabe aus Growth oder Local Pro: ${quickCheck.name} entfällt (bitte prüfen)`);
+      } else {
+        lines.push(`- ${quickCheck.name}: ${quickCheck.price} einmalig (Pflicht beim Direkteinstieg)`);
+        once += quickCheck.priceValue;
+      }
     } else {
       once += offer.priceValue;
     }
