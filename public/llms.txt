@@ -33,7 +33,7 @@ Alle Preise exkl. 20% MwSt., Angebote richten sich an Unternehmen (B2B).
 ### Laufende Betreuung, monatlich kündbar
 
 - **Care** (€399 pro Monat): 4x Google Posts pro Monat, neue Bewertungen im Blick, monatliches Reporting.
-- **Pro Care** (€499 pro Monat): 8x Google Posts pro Monat, Antworten auf Bewertungen und häufige Kundenfragen, Strategie-Call pro Quartal.
+- **Pro Care** (€499 pro Monat): 8x Google Posts pro Monat, Antworten auf Bewertungen (bis 15 pro Monat) und auf häufige Kundenfragen (bis 10 pro Monat), Strategie-Call pro Quartal.
 
 Beim Direkteinstieg in die laufende Betreuung kommt einmalig der
 **Profil-Check & Übernahme** (€147 einmalig) hinzu.
@@ -41,12 +41,12 @@ Beim Direkteinstieg in die laufende Betreuung kommt einmalig der
 ### Add-ons
 
 - **Extra Google Posts** (€167 pro Monat): Zusätzlich 4 Beiträge pro Monat.
-- **Review-Response Service** (€127 pro Monat): Bis zu 15 Bewertungsantworten pro Monat, jede weitere €6.
+- **Antworten auf Bewertungen** (€127 pro Monat): Bis zu 15 Bewertungsantworten pro Monat, jede weitere €6.
 - **Landingpage** (€1.197 einmalig): Ein-Seiten-Website, lokal sichtbar und für KI-Suchmaschinen vorbereitet, inkl. einer Korrekturrunde.
 - **Konkurrenzanalyse** (€197 einmalig): Vergleich mit 3 Mitbewerbern.
 - **Foto-Briefing Dokument** (€97 einmalig): Anleitung für vertrauensbildende Profilbilder.
-- **FAQ-Management** (€79 pro Monat): Typische Kundenfragen recherchieren und die Antworten dort hinterlegen, wo KI-Systeme sie auslesen. Bis zu 10 Fragen pro Monat.
-- **QR Review Trigger** (€147 einmalig): Individuell gestalteter QR-Code, der vor Ort direkt zur Google-Bewertung führt. Lieferung als druckfertige Dateien.
+- **Antworten auf häufige Kundenfragen** (€79 pro Monat): Typische Kundenfragen recherchieren und die Antworten dort hinterlegen, wo KI-Systeme sie auslesen. Bis zu 10 Fragen pro Monat.
+- **QR-Code für Bewertungen** (€147 einmalig): Individuell gestalteter QR-Code, der vor Ort direkt zur Google-Bewertung führt. Lieferung als druckfertige Dateien.
 - **Website GEO-Check** (€197 einmalig): Prüfung, ob ChatGPT, Perplexity und Google AI Overviews das Unternehmen korrekt erfassen und zitieren können.
 
 ## Zielgruppe und Einzugsgebiet

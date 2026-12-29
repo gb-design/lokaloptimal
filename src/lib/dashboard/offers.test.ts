@@ -31,7 +31,7 @@ describe("Offer snapshots", () => {
     expect(() => buildOfferItems(null, [])).toThrow("mindestens eine Leistung");
   });
 
-  it("übernimmt den Fixpreis des QR Review Triggers", () => {
+  it("übernimmt den Fixpreis des QR-Codes für Bewertungen", () => {
     const items = buildOfferItems(null, ["qr-review-trigger"]);
     expect(items[0]).toMatchObject({ unitPrice: 147, priceLabel: null, interval: "einmalig" });
     expect(calculateOfferTotals(items)).toEqual({ once: 147, monthly: 0 });

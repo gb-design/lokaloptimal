@@ -3792,6 +3792,15 @@ body[data-cal-modal-open] {
   color: var(--muted);
 }
 
+.addon-price strong {
+  line-height: 1.2;
+}
+
+.addon-price summary div small {
+  margin-top: 0.25rem;
+  line-height: 1.3;
+}
+
 .addon-price-value {
   display: grid;
   justify-items: end;
@@ -4235,13 +4244,14 @@ body[data-cal-modal-open] {
 .bc-addon-name {
   display: grid;
   flex: 1;
-  gap: 0.1rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
 .bc-addon-name strong {
   font-size: 0.95rem;
   font-weight: 720;
+  line-height: 1.2;
 }
 
 .bc-addon-name small {

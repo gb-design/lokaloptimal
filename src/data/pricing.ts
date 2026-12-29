@@ -116,7 +116,7 @@ export const retainers: Offer[] = [
     period: "/ Monat",
     interval: "monatlich",
     text: "Für Betriebe, die auch Bewertungen und Kundenfragen abgeben wollen. Ohne Growth oder Local Pro davor zahlen Sie zum Start einmal €147 für Profil-Check & Übernahme.",
-    items: ["8x Google Posts / Monat", "Antworten auf Bewertungen & häufige Kundenfragen", "Strategie-Call pro Quartal"],
+    items: ["8x Google Posts / Monat", "Antworten auf Bewertungen (bis 15 / Monat)", "Antworten auf häufige Kundenfragen (bis 10 / Monat)", "Strategie-Call pro Quartal"],
     includedAddonIds: ["review-response", "qa-management"],
   },
 ];
@@ -135,7 +135,7 @@ export const addons: Addon[] = [
   },
   {
     id: "review-response",
-    name: "Review-Response Service",
+    name: "Antworten auf Bewertungen",
     sub: "bis 15 / Monat",
     price: "€127",
     priceValue: 127,
@@ -179,7 +179,7 @@ export const addons: Addon[] = [
   },
   {
     id: "qa-management",
-    name: "FAQ-Management",
+    name: "Antworten auf häufige Kundenfragen",
     sub: "bis 10 Fragen / Monat",
     price: "€79",
     priceValue: 79,
@@ -190,7 +190,7 @@ export const addons: Addon[] = [
   },
   {
     id: "qr-review-trigger",
-    name: "QR Review Trigger",
+    name: "QR-Code für Bewertungen",
     sub: "Design + Druckdaten",
     price: "€147",
     priceValue: 147,
